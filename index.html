@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mitr Lao — เปรียบเทียบการผลิตน้ำตาล 12 ฤดูหีบ (2014/15–2025/26)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏭%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f7f5f0; --card:#ffffff; --ink:#29323c; --sub:#68727e; --line:#e7e3da;
@@ -90,29 +91,79 @@ footer{color:var(--sub);font-size:11.5px;border-top:1px solid var(--line);paddin
 footer b{color:var(--ink)}
 svg text{font-family:'Segoe UI','Leelawadee UI',Tahoma,sans-serif}
 .hl rect.selbar{stroke:var(--ink);stroke-width:1.6}
+
+/* ===== UI v2 ===== */
+body{background:linear-gradient(180deg,#f3f6f4 0%,var(--bg) 320px);-webkit-font-smoothing:antialiased;padding-top:0}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -16px 18px;padding:10px 16px}
+.topbar .tb{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .logo{font-weight:800;font-size:15px;color:var(--teal);white-space:nowrap}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.topbar nav a{color:var(--sub);text-decoration:none;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;transition:.15s}
+.topbar nav a:hover{background:var(--teal-soft);color:var(--teal)}
+.hero{background:linear-gradient(120deg,#0b5f58 0%,#0f766e 55%,#15837a 100%);color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:18px;box-shadow:0 10px 30px rgba(15,118,110,.22)}
+.hero h1{color:#fff;font-size:24px;letter-spacing:-.01em}
+.hero .sub{color:#c9e6e2;font-size:12.5px;margin-top:4px}
+.hero .story{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.55}
+.hero .story b{color:#ffd98a}
+.hero .stamp2{margin-top:10px;font-size:11.5px;color:#a7d3ce}
+.card{border-radius:16px;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 4px 10px rgba(41,50,60,.08),0 12px 28px rgba(41,50,60,.08)}
+.kpi{position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),#4db6ac)}
+.kpi .val{font-size:30px}
+.kpi:hover{transform:translateY(-2px)}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.sec .sn{width:30px;height:30px;border-radius:10px;background:var(--teal);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 3px 8px rgba(15,118,110,.3)}
+.sec h2{font-size:17px}
+.sec .muted{margin-left:2px}
+.search input{max-width:640px;border-radius:999px;padding:11px 16px 11px 42px;font-size:14.5px}
+.search .sicon{top:11px;left:16px}
+.sug{max-width:640px;border-radius:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}
+.chips .ch{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 13px;font:inherit;font-size:12px;font-weight:600;color:var(--sub);cursor:pointer;transition:.15s}
+.chips .ch:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
+table.hm th.rowh,table.hm td.rowh{position:sticky;left:0;background:var(--card);z-index:2}
+.hm-legend{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--sub);margin-top:8px}
+.hm-legend .bar{width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,hsl(0,52%,88%),hsl(60,52%,86%),hsl(120,52%,84%))}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap>*, .grid>.card{animation:fadeUp .45s ease both}
+@media(max-width:640px){.hero{padding:20px 18px}.hero h1{font-size:19px}.kpi .val{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.wrap>*,.grid>.card{animation:none}.card:hover,.kpi:hover{transform:none}}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="tb">
+  <span class="logo">🏭 Mitr Lao · 12-Year Dashboard</span>
+  <nav>
+    <a href="#kpiRow">ภาพรวม</a>
+    <a href="#sec-trends">แนวโน้ม 12 ปี</a>
+    <a href="#procRow">รายกระบวนการ</a>
+    <a href="#sec-hm">Heatmap</a>
+    <a href="#sec-act">ข้อเสนอ</a>
+  </nav>
+</div></div>
 <div class="wrap">
 
-  <div class="hdr">
-    <div>
-      <h1>เปรียบเทียบการผลิตน้ำตาล 12 ฤดูหีบ <span class="badge">2014/15 – 2025/26</span></h1>
-      <div class="muted">MITR LAO SUGAR CO.,LTD. — สรุปค่าสะสมทั้งฤดู (TO-DATE) จาก Daily Processing Status Report ฉบับสุดท้ายของแต่ละฤดูหีบ</div>
-    </div>
-    <div class="stamp">ข้อมูล ณ รายงานปิดฤดูของแต่ละปี (ล่าสุด 4 เม.ย. 2026)<br>จัดทำ 13 ส.ค. 2026</div>
+  <div class="hero">
+    <h1>เปรียบเทียบการผลิตน้ำตาล 12 ฤดูหีบ <span class="badge" style="background:rgba(255,255,255,.18)">2014/15 – 2025/26</span></h1>
+    <div class="sub">MITR LAO SUGAR CO.,LTD. — สรุปค่าสะสมทั้งฤดู (TO-DATE) จาก Daily Processing Status Report ฉบับสุดท้ายของแต่ละฤดูหีบ</div>
+    <div class="story">📌 เรื่องที่ต้องรู้ปีนี้: ฤดู 2025/26 หีบอ้อย <b>633,988 ตัน — มากที่สุดเป็นประวัติการณ์</b> และได้น้ำตาลรวมสูงสุด แต่ <b>Recovery 78.24% ต่ำสุดในรอบ 12 ปี</b> — ตัวฉุดหลักคือ Loss ในโมลาสและ Loss ที่หาสาเหตุไม่ได้ ดูรายละเอียดที่หมวด "ข้อเสนอ"</div>
+    <div class="stamp2">ข้อมูล ณ รายงานปิดฤดูของแต่ละปี (ล่าสุด 4 เม.ย. 2026) · จัดทำ 13 ส.ค. 2026</div>
   </div>
 
   <div class="search">
     <span class="sicon">🔍</span>
     <input id="q" type="text" placeholder="ค้นหาพารามิเตอร์รายตัว เช่น pol ชานอ้อย, โมลาส, steam, kWh, ชั่วโมงหยุด … (มีข้อมูลทั้งหมด 46 ตัว รวมที่ไม่ได้โชว์ในแดชบอร์ด)" autocomplete="off">
     <div class="sug" id="sug"></div>
+    <div class="chips" id="chips"></div>
   </div>
 
   <div class="card detail" id="detail"></div>
 
+  <div class="sec"><span class="sn">1</span><h2>ภาพรวม 5 ตัวชี้วัดหลัก</h2><span class="muted">ปีล่าสุด 25/26 เทียบปีก่อน · ค่าเฉลี่ย 12 ปี · จุดเขียว = ปีดีสุด, แดง = แย่สุด</span></div>
   <div class="grid kpis" id="kpiRow"></div>
 
+  <div class="sec" id="sec-trends"><span class="sn">2</span><h2>แนวโน้ม 12 ปี — ผลผลิตและความสูญเสีย</h2></div>
   <div class="grid charts2">
     <div class="card">
       <h2>ปริมาณอ้อยเข้าหีบ · น้ำตาลผลิตได้ · CCS</h2>
@@ -128,14 +179,18 @@ svg text{font-family:'Segoe UI','Leelawadee UI',Tahoma,sans-serif}
     </div>
   </div>
 
+  <div class="sec"><span class="sn">3</span><h2>เจาะรายกระบวนการ</h2><span class="muted">ไฟจราจรเทียบเกณฑ์รายงานฤดู 25/26 · sparkline 12 ปี</span></div>
   <div class="grid procs" id="procRow"></div>
 
+  <div class="sec" id="sec-hm"><span class="sn">4</span><h2>มองครบทุกปีในตารางเดียว</h2></div>
   <div class="card hm-wrap">
     <h2>Heatmap 12 ปี × ตัวชี้วัดหลัก</h2>
     <div class="muted" style="margin-bottom:8px">สีเทียบภายใน 12 ปีของตัวชี้วัดนั้น ๆ ตามทิศทางดี–แย่ (เขียว = ดีสุดในรอบ 12 ปี, แดง = แย่สุด) · ★ = ดีสุด · ▼ = แย่สุด</div>
     <div id="hmBox"></div>
+    <div class="hm-legend"><span>แย่สุดในรอบ 12 ปี</span><span class="bar"></span><span>ดีสุดในรอบ 12 ปี</span></div>
   </div>
 
+  <div class="sec" id="sec-act"><span class="sn">5</span><h2>จุดสังเกตและข้อเสนอ</h2></div>
   <div class="grid two">
     <div class="card">
       <h2>จุดสังเกตสำคัญ</h2>
@@ -587,6 +642,19 @@ qEl.addEventListener('keydown',e=>{
  if(e.key==='Enter'){ const first=sugEl.querySelector('.si'); if(first) openDetail(first.dataset.k); }
  if(e.key==='Escape'){ sugEl.classList.remove('open'); }
 });
+
+/* quick chips — พารามิเตอร์ที่ถูกถามบ่อย */
+const QUICK=['recovery','loss_fm','loss_und','ccs','steam','tch','fm_purity','vhp_moist','kwh_gen','hrs_crush'];
+document.getElementById('chips').innerHTML='<span class="muted" style="align-self:center">ดูด่วน:</span>'+QUICK.map(k=>{
+ const c=CAT.find(x=>x.k===k); return `<button class="ch" data-k="${k}">${c.th}</button>`;
+}).join('');
+document.querySelectorAll('.chips .ch').forEach(el=>el.addEventListener('click',()=>openDetail(el.dataset.k)));
+
+/* smooth scroll สำหรับ nav */
+document.querySelectorAll('.topbar nav a').forEach(a=>a.addEventListener('click',e=>{
+ const t=document.querySelector(a.getAttribute('href'));
+ if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+}));
 </script>
 </body>
 </html>

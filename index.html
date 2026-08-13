@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
@@ -7,11 +7,23 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='58' width='16' height='34' rx='5' fill='%231d4ed8'/%3E%3Crect x='30' y='40' width='16' height='52' rx='5' fill='%233b82f6'/%3E%3Crect x='54' y='24' width='16' height='68' rx='5' fill='%2360a5fa'/%3E%3Crect x='78' y='8' width='16' height='84' rx='5' fill='%2393c5fd'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#f7f5f0; --card:#ffffff; --ink:#29323c; --sub:#68727e; --line:#e7e3da;
-  --teal:#0f766e; --teal-soft:#e0f0ee; --gold:#d97706; --gold-soft:#fdf3e3;
-  --good:#15803d; --good-soft:#e8f5ec; --bad:#b91c1c; --bad-soft:#fbeaea;
-  --warn:#b45309; --warn-soft:#fdf0dd; --grid:#eceae4;
-  --r:14px; --shadow:0 1px 3px rgba(41,50,60,.07),0 4px 14px rgba(41,50,60,.05);
+  /* พื้นผิวและตัวอักษร */
+  --bg:#eef2f8; --card:#ffffff; --ink:#14203a; --sub:#5a6a85; --line:#e3e8ef; --grid:#eef1f6;
+  /* แบรนด์ */
+  --teal:#0f766e; --teal-soft:#e0f2f0; --gold:#b45309; --gold-soft:#fdf3e3;
+  /* ชุดสีข้อมูล (categorical) — ผ่านการตรวจ CVD/contrast แล้ว ห้ามสลับลำดับ */
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  --s5:#e87ba4; --s6:#008300; --s7:#4a3aa7; --s8:#e34948;
+  /* สีสถานะ (สงวนไว้ ห้ามใช้เป็นสีชุดข้อมูล) */
+  --good:#067a06; --good-mark:#0ca30c; --good-soft:#e6f6e6;
+  --bad:#b02525;  --bad-mark:#d03b3b;  --bad-soft:#fbeaea;
+  --warn:#8a5c00; --warn-mark:#fab219; --warn-soft:#fef6e3;
+  /* สีคู่ตรงข้ามสำหรับ heatmap (ดี ↔ แย่) */
+  --div-good:#0f766e; --div-bad:#d03b3b;
+  /* สีประจำหมวด (ตกแต่ง) */
+  --a1:#2364c4; --a2:#4a3aa7; --a3:#0f766e; --a4:#b45309;
+  --a5:#c2417c; --a6:#b02525; --a7:#0e7490; --a8:#6d4fd6;
+  --r:16px; --shadow:0 1px 2px rgba(20,32,58,.06),0 6px 20px rgba(20,32,58,.07);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'Segoe UI','Leelawadee UI',Tahoma,sans-serif;font-size:14px;line-height:1.5;padding:20px 16px 40px}
@@ -51,15 +63,17 @@ table.dt td:first-child{text-align:left;font-weight:600}
 .kpi .val small{font-size:13px;color:var(--sub);font-weight:600}
 .kpi .deltas{margin:4px 0 6px;font-size:12px}
 .kpi .deltas span{display:inline-block;margin-right:8px;border-radius:6px;padding:1px 7px;font-weight:600}
-.up{background:var(--good-soft);color:var(--good)} .dn{background:var(--bad-soft);color:var(--bad)} .flat{background:#f0f0ee;color:var(--sub)}
+.up{background:var(--good-soft);color:var(--good)} .dn{background:var(--bad-soft);color:var(--bad)} .flat{background:#eef1f6;color:var(--sub)}
 .kpi .tgt{font-size:11.5px;color:var(--sub);margin-top:5px}
 .charts2{grid-template-columns:1.15fr 1fr;margin-bottom:14px}
 @media(max-width:960px){.charts2{grid-template-columns:1fr}}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--sub);margin:6px 0 2px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .procs{grid-template-columns:repeat(auto-fit,minmax(330px,1fr));margin-bottom:14px}
+.proc{position:relative;overflow:hidden;--ac:var(--s1)}
+.proc::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--ac);background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 40%,#ffffff))}
 .proc h3{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.proc h3 .ico{width:26px;height:26px;border-radius:8px;background:var(--teal-soft);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.proc h3 .ico{width:28px;height:28px;border-radius:9px;background:#eef2f8;background:color-mix(in srgb,var(--ac) 16%,#ffffff);display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto}
 table.mt{width:100%;border-collapse:collapse;font-size:12.5px}
 table.mt td{padding:5px 4px;border-top:1px solid var(--grid);vertical-align:middle}
 table.mt tr:first-child td{border-top:none}
@@ -67,8 +81,11 @@ table.mt tr:first-child td{border-top:none}
 .mt .vv{font-weight:700;text-align:right;white-space:nowrap}
 .mt .un{color:var(--sub);font-weight:400;font-size:11px}
 .mt .tg{color:var(--sub);font-size:11px;text-align:right;white-space:nowrap}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
-.dot.g{background:var(--good)} .dot.y{background:#eab308} .dot.r{background:var(--bad)} .dot.n{background:#c9cdd2}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0;box-shadow:0 0 0 2px #fff,0 0 0 3px currentColor}
+.dot.g{background:var(--good-mark);color:#b8e6b8;color:color-mix(in srgb,var(--good-mark) 30%,#fff)}
+.dot.y{background:var(--warn-mark);color:#fde8bb;color:color-mix(in srgb,var(--warn-mark) 30%,#fff)}
+.dot.r{background:var(--bad-mark);color:#f0c4c4;color:color-mix(in srgb,var(--bad-mark) 30%,#fff)}
+.dot.n{background:#c3ccd9;color:#e8edf3}
 .hm-wrap{overflow-x:auto;margin-bottom:14px}
 table.hm{border-collapse:separate;border-spacing:2px;font-size:12px;min-width:900px;width:100%}
 table.hm th{font-weight:600;color:var(--sub);padding:4px 6px;text-align:center;font-size:11.5px}
@@ -80,10 +97,13 @@ table.hm td.rowh{background:none;text-align:left;font-weight:700;color:var(--ink
 .ins{list-style:none}
 .ins li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--grid);font-size:13px}
 .ins li:first-child{border-top:none}
-.ins .no{flex:0 0 24px;height:24px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12.5px}
+.ins .no{flex:0 0 25px;height:25px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12.5px}
 .ins .no.warn{background:var(--warn-soft);color:var(--warn)}
 .ins .no.good{background:var(--good-soft);color:var(--good)}
-.rec{border-left:4px solid var(--teal);background:#fbfaf7;border-radius:8px;padding:9px 12px;margin-bottom:8px;font-size:13px}
+.rec{border-left:4px solid var(--a8);background:#fbfcfe;background:linear-gradient(90deg,color-mix(in srgb,var(--a8) 6%,#ffffff),#ffffff 65%);border-radius:10px;padding:10px 13px;margin-bottom:9px;font-size:13px}
+.rec:nth-child(1){border-left-color:var(--a6);background:linear-gradient(90deg,color-mix(in srgb,var(--a6) 7%,#ffffff),#ffffff 65%)}
+.rec:nth-child(2){border-left-color:var(--a4);background:linear-gradient(90deg,color-mix(in srgb,var(--a4) 7%,#ffffff),#ffffff 65%)}
+.rec:nth-child(3){border-left-color:var(--a3);background:linear-gradient(90deg,color-mix(in srgb,var(--a3) 7%,#ffffff),#ffffff 65%)}
 .rec b{display:block}
 .rec .who{font-size:11.5px;color:var(--sub);margin-top:2px}
 .rec .gain{display:inline-block;background:var(--gold-soft);color:var(--gold);border-radius:6px;padding:0 7px;font-weight:700;font-size:12px}
@@ -93,29 +113,43 @@ svg text{font-family:'Segoe UI','Leelawadee UI',Tahoma,sans-serif}
 .hl rect.selbar{stroke:var(--ink);stroke-width:1.6}
 
 /* ===== UI v2 ===== */
-body{background:linear-gradient(180deg,#f3f6f4 0%,var(--bg) 320px);-webkit-font-smoothing:antialiased;padding-top:0}
+body{background:
+  radial-gradient(900px 420px at 12% -6%, #dfe9fb 0%, rgba(223,233,251,0) 62%),
+  radial-gradient(760px 380px at 92% 2%, #d8f0ec 0%, rgba(216,240,236,0) 60%),
+  linear-gradient(180deg,#f6f9fd 0%,var(--bg) 460px);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased;padding-top:0}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -16px 18px;padding:10px 16px}
 .topbar .tb{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .topbar .logo{font-weight:800;font-size:15px;color:var(--teal);white-space:nowrap}
 .topbar nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 .topbar nav a{color:var(--sub);text-decoration:none;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;transition:.15s}
 .topbar nav a:hover{background:var(--teal-soft);color:var(--teal)}
-.hero{background:linear-gradient(120deg,#0b5f58 0%,#0f766e 55%,#15837a 100%);color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:18px;box-shadow:0 10px 30px rgba(15,118,110,.22)}
-.hero h1{color:#fff;font-size:24px;letter-spacing:-.01em}
-.hero .sub{color:#c9e6e2;font-size:12.5px;margin-top:4px}
-.hero .story{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.55}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#0b4f63 0%,#0f766e 42%,#1a8f7a 72%,#2364c4 130%);color:#fff;border-radius:22px;padding:28px 30px;margin-bottom:18px;box-shadow:0 12px 36px rgba(15,118,110,.28)}
+.hero::after{content:'';position:absolute;inset:0;background:
+  radial-gradient(520px 260px at 88% -10%, rgba(255,217,138,.30), transparent 68%),
+  radial-gradient(420px 240px at 8% 118%, rgba(74,58,167,.42), transparent 66%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero h1{color:#fff;font-size:25px;letter-spacing:-.015em}
+.hero .sub{color:#cfe8e4;font-size:12.5px;margin-top:5px}
+.hero .story{margin-top:15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:11px 15px;font-size:13.5px;line-height:1.55;backdrop-filter:blur(3px)}
 .hero .story b{color:#ffd98a}
-.hero .stamp2{margin-top:10px;font-size:11.5px;color:#a7d3ce}
-.card{border-radius:16px;transition:box-shadow .2s,transform .2s}
-.card:hover{box-shadow:0 4px 10px rgba(41,50,60,.08),0 12px 28px rgba(41,50,60,.08)}
-.kpi{position:relative;overflow:hidden}
-.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),#4db6ac)}
-.kpi .val{font-size:30px}
-.kpi:hover{transform:translateY(-2px)}
-.sec{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
-.sec .sn{width:30px;height:30px;border-radius:10px;background:var(--teal);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 3px 8px rgba(15,118,110,.3)}
-.sec h2{font-size:17px}
+.hero .stamp2{margin-top:11px;font-size:11.5px;color:#b6dbd6}
+.card{border-radius:var(--r);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 6px 14px rgba(20,32,58,.09),0 16px 36px rgba(20,32,58,.10)}
+.kpi{position:relative;overflow:hidden;--ac:var(--s1)}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--ac);background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 45%,#ffffff))}
+.kpi::after{content:'';position:absolute;top:-38px;right:-38px;width:110px;height:110px;border-radius:50%;background:var(--ac);opacity:.07}
+.kpi .val{font-size:31px}
+.kpi:hover{transform:translateY(-3px)}
+.kpi .lbl{display:flex;align-items:center;gap:7px}
+.kpi .lbl .chip{width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:#eef2f8;background:color-mix(in srgb,var(--ac) 15%,#ffffff);flex:0 0 auto}
+.sec{display:flex;align-items:center;gap:11px;margin:28px 0 12px;--ac:var(--a1)}
+.sec .sn{width:32px;height:32px;border-radius:11px;background:var(--ac);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14.5px;box-shadow:0 4px 12px rgba(20,32,58,.22);box-shadow:0 4px 12px color-mix(in srgb,var(--ac) 42%,transparent);flex:0 0 auto}
+.sec h2{font-size:17.5px}
+.sec::after{content:'';flex:1;height:2px;border-radius:2px;background:var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 32%,transparent),transparent)}
 .sec .muted{margin-left:2px}
+#sec-trends{--ac:var(--a2)} #procRow{--ac:var(--a3)}
+.sec:nth-of-type(1){--ac:var(--a1)}
 .search input{max-width:640px;border-radius:999px;padding:11px 16px 11px 42px;font-size:14.5px}
 .search .sicon{top:11px;left:16px}
 .sug{max-width:640px;border-radius:14px}
@@ -124,7 +158,7 @@ body{background:linear-gradient(180deg,#f3f6f4 0%,var(--bg) 320px);-webkit-font-
 .chips .ch:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
 table.hm th.rowh,table.hm td.rowh{position:sticky;left:0;background:var(--card);z-index:2}
 .hm-legend{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--sub);margin-top:8px}
-.hm-legend .bar{width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,hsl(0,52%,88%),hsl(60,52%,86%),hsl(120,52%,84%))}
+.hm-legend .bar{width:150px;height:11px;border-radius:6px;background:linear-gradient(90deg,#e9a5a5,#f4f3ef,#84c4bd)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .wrap>*, .grid>.card{animation:fadeUp .45s ease both}
 @media(max-width:640px){.hero{padding:20px 18px}.hero h1{font-size:19px}.kpi .val{font-size:26px}}
@@ -139,7 +173,7 @@ table.hm th.rowh,table.hm td.rowh{position:sticky;left:0;background:var(--card);
 .cmpbar select{font:inherit;font-size:13px;font-weight:700;color:var(--ink);padding:5px 10px;border:1.5px solid var(--line);border-radius:9px;background:#fff;margin-left:5px}
 .cmpbar select:focus{outline:none;border-color:var(--teal)}
 .cmpsum{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.cmpsum .cs{flex:1 1 150px;border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:#fbfaf7}
+.cmpsum .cs{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:linear-gradient(135deg,#f7faff,#ffffff)}
 .cmpsum .cs .l{font-size:11.5px;color:var(--sub);font-weight:600}
 .cmpsum .cs .n{font-size:19px;font-weight:800;margin-top:1px}
 table.ct{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
@@ -148,9 +182,10 @@ table.ct th:first-child,table.ct th:nth-child(2){text-align:left}
 table.ct td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
 table.ct td:first-child{text-align:left;font-weight:600}
 table.ct td.grp{text-align:left;color:var(--sub);font-size:11px}
-table.ct tr.gh td{background:#f4f3ee;font-weight:800;color:var(--ink);font-size:11.5px;text-align:left;letter-spacing:.02em}
+table.ct tr.gh td{background:linear-gradient(90deg,#eaf0fa,#f5f8fc);font-weight:800;color:var(--a1);font-size:11.5px;text-align:left;letter-spacing:.02em;border-top:1px solid var(--line)}
 table.ct td .d{border-radius:6px;padding:1px 7px;font-weight:700;display:inline-block;min-width:64px}
-.utl{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fbfaf7}
+.utl{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:13px;padding:11px 13px 11px 16px;background:#fff;--ac:var(--s1)}
+.utl::before{content:'';position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--ac)}
 .utl .l{font-size:11.5px;color:var(--sub);font-weight:600}
 .utl .n{font-size:21px;font-weight:800;margin:2px 0 1px}
 .utl .n small{font-size:12px;color:var(--sub);font-weight:600}
@@ -240,13 +275,13 @@ table.ct td .d{border-radius:6px;padding:1px 7px;font-weight:700;display:inline-
     <div class="card">
       <h2>ปริมาณอ้อยเข้าหีบ · น้ำตาลผลิตได้ · CCS</h2>
       <div class="muted">แท่ง = ตัน (สะสมทั้งฤดู) · เส้น = CCS ของโรงงาน (แยกแผง ไม่ใช้แกนคู่)</div>
-      <div class="legend"><span><i style="background:var(--teal)"></i>อ้อยเข้าหีบ (ตัน)</span><span><i style="background:var(--gold)"></i>น้ำตาลรวมทุกชนิด (ตัน)</span><span><i style="background:#7c3aed"></i>CCS</span></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>อ้อยเข้าหีบ (ตัน)</span><span><i style="background:var(--s4)"></i>น้ำตาลรวมทุกชนิด (ตัน)</span><span><i style="background:var(--s7)"></i>CCS</span></div>
       <div id="chProd"></div>
     </div>
     <div class="card">
       <h2>Overall Recovery และโครงสร้างความสูญเสีย (% pol ในอ้อย)</h2>
       <div class="muted">Recovery + Loss รวม = 100 เสมอ · แท่งซ้อนแยกว่าสูญเสียไปที่ใด</div>
-      <div class="legend"><span><i style="background:#8d6e63"></i>ชานอ้อย</span><span><i style="background:#c8b28e"></i>กากหม้อกรอง</span><span><i style="background:#e8a13c"></i>โมลาสสุดท้าย</span><span><i style="background:#d16060"></i>หาสาเหตุไม่ได้ (Undet.)</span><span><i style="background:var(--teal)"></i>Recovery (เส้น แผงบน)</span></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>ชานอ้อย</span><span><i style="background:var(--s2)"></i>กากหม้อกรอง</span><span><i style="background:var(--s3)"></i>โมลาสสุดท้าย</span><span><i style="background:var(--s4)"></i>หาสาเหตุไม่ได้ (Undet.)</span><span><i style="background:var(--teal)"></i>Recovery (เส้น แผงบน)</span></div>
       <div id="chLoss"></div>
     </div>
   </div>
@@ -284,7 +319,7 @@ table.ct td .d{border-radius:6px;padding:1px 7px;font-weight:700;display:inline-
     </div>
     <div class="card">
       <div class="chead"><h2>เทียบชั่วโมงหยุด 24/25 กับ 25/26</h2><button class="btn png" data-svg="chStopCmp" data-name="เทียบชั่วโมงหยุด">⬇ PNG</button></div>
-      <div class="legend"><span><i style="background:#9aa3ad"></i>2024/25</span><span><i style="background:var(--bad)"></i>2025/26</span></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>2024/25</span><span><i style="background:var(--s2)"></i>2025/26</span></div>
       <div id="chStopCmp"></div>
       <div id="stopNote"></div>
     </div>
@@ -496,11 +531,11 @@ let selYear = LAST;
 
 /* ===== KPI cards ===== */
 const KPIS = [
- {k:'cane', name:'อ้อยเข้าหีบ', unit:'ตัน', dir:'hi', fmt:fmt0, target:'เป้ารายงาน 25/26: 650,000 ตัน'},
- {k:'sugar', name:'น้ำตาลรวมทุกชนิด', unit:'ตัน', dir:'hi', fmt:fmt0, target:'เป้ารายงาน 25/26: 79,056 ตัน'},
- {k:'yield_pct', name:'ผลผลิตน้ำตาล % อ้อย', unit:'%', dir:'hi', fmt:fmt2, target:'เป้ารายงาน 25/26: 12.16%'},
- {k:'ccs', name:'CCS ของโรงงาน', unit:'', dir:'hi', fmt:fmt2, target:'เป้ารายงาน 25/26: 13.85'},
- {k:'recovery', name:'Overall Recovery', unit:'%', dir:'hi', fmt:fmt2, target:'เป้ารายงาน 25/26: 83.46%'}
+ {k:'cane', name:'อ้อยเข้าหีบ', unit:'ตัน', dir:'hi', fmt:fmt0, target:'เป้ารายงาน 25/26: 650,000 ตัน', ico:'🌾', ac:'var(--s1)'},
+ {k:'sugar', name:'น้ำตาลรวมทุกชนิด', unit:'ตัน', dir:'hi', fmt:fmt0, target:'เป้ารายงาน 25/26: 79,056 ตัน', ico:'🍚', ac:'var(--s4)'},
+ {k:'yield_pct', name:'ผลผลิตน้ำตาล % อ้อย', unit:'%', dir:'hi', fmt:fmt2, target:'เป้ารายงาน 25/26: 12.16%', ico:'⚖️', ac:'var(--s3)'},
+ {k:'ccs', name:'CCS ของโรงงาน', unit:'', dir:'hi', fmt:fmt2, target:'เป้ารายงาน 25/26: 13.85', ico:'🧪', ac:'var(--s7)'},
+ {k:'recovery', name:'Overall Recovery', unit:'%', dir:'hi', fmt:fmt2, target:'เป้ารายงาน 25/26: 83.46%', ico:'🎯', ac:'var(--s2)'}
 ];
 function spark(vals, dir, w, h){
  const mn=Math.min(...vals), mx=Math.max(...vals), pad=3;
@@ -508,10 +543,10 @@ function spark(vals, dir, w, h){
  let p='M'+vals.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' L');
  const bi=argBest(vals,dir), wi=argWorst(vals,dir);
  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
-  <path d="${p}" fill="none" stroke="#9aa3ad" stroke-width="1.5"/>
-  <circle cx="${x(bi)}" cy="${y(vals[bi])}" r="3" fill="var(--good)"><title>ดีสุด ${YEARS[bi]}: ${vals[bi].toLocaleString()}</title></circle>
-  <circle cx="${x(wi)}" cy="${y(vals[wi])}" r="3" fill="var(--bad)"><title>แย่สุด ${YEARS[wi]}: ${vals[wi].toLocaleString()}</title></circle>
-  <circle cx="${x(LAST)}" cy="${y(vals[LAST])}" r="3.4" fill="var(--teal)" stroke="#fff" stroke-width="1"><title>${YEARS[LAST]}: ${vals[LAST].toLocaleString()}</title></circle>
+  <path d="${p}" fill="none" stroke="#aab5c6" stroke-width="1.6"/>
+  <circle cx="${x(bi)}" cy="${y(vals[bi])}" r="3.2" fill="var(--good-mark)" stroke="#fff" stroke-width="1"><title>ดีสุด ${YEARS[bi]}: ${vals[bi].toLocaleString()}</title></circle>
+  <circle cx="${x(wi)}" cy="${y(vals[wi])}" r="3.2" fill="var(--bad-mark)" stroke="#fff" stroke-width="1"><title>แย่สุด ${YEARS[wi]}: ${vals[wi].toLocaleString()}</title></circle>
+  <circle cx="${x(LAST)}" cy="${y(vals[LAST])}" r="3.6" fill="var(--ink)" stroke="#fff" stroke-width="1.2"><title>${YEARS[LAST]} (ปีล่าสุด): ${vals[LAST].toLocaleString()}</title></circle>
  </svg>`;
 }
 function deltaChip(cur, base, dir, label, pt){
@@ -525,8 +560,8 @@ function deltaChip(cur, base, dir, label, pt){
 document.getElementById('kpiRow').innerHTML = KPIS.map(s=>{
  const v=D[s.k], cur=v[LAST], prev=v[LAST-1], mean=avg(v), bi=argBest(v,s.dir);
  const isPt = s.k!=='cane' && s.k!=='sugar';
- return `<div class="card kpi">
-  <div class="lbl">${s.name}</div>
+ return `<div class="card kpi" style="--ac:${s.ac}">
+  <div class="lbl"><span class="chip">${s.ico}</span>${s.name}</div>
   <div class="val">${s.fmt(cur)} <small>${s.unit}</small></div>
   <div class="deltas">${deltaChip(cur,prev,s.dir,'vs ปีก่อน',isPt)} ${deltaChip(cur,mean,s.dir,'vs เฉลี่ย 12 ปี',isPt)}</div>
   ${spark(v,s.dir,190,40)}
@@ -577,9 +612,9 @@ function barPanel(box, series){ // series: [{vals,color,name,fmtF,line?}]
 }
 function renderProd(){
  barPanel(document.getElementById('chProd'),[
-  {vals:D.cane, color:'var(--teal)', name:'อ้อยเข้าหีบ', unit:'ตัน', dir:'hi', h:110, zero:true, fmtF:fmt0, fmtS:v=>(v/1000).toFixed(0)+'k'},
-  {vals:D.sugar, color:'var(--gold)', name:'น้ำตาลรวม', unit:'ตัน', dir:'hi', h:95, zero:true, fmtF:fmt0, fmtS:v=>(v/1000).toFixed(1)+'k'},
-  {vals:D.ccs, color:'#7c3aed', name:'CCS', unit:'-', dir:'hi', h:75, line:true, fmtF:fmt2}
+  {vals:D.cane, color:'var(--s1)', name:'อ้อยเข้าหีบ', unit:'ตัน', dir:'hi', h:110, zero:true, fmtF:fmt0, fmtS:v=>(v/1000).toFixed(0)+'k'},
+  {vals:D.sugar, color:'var(--s4)', name:'น้ำตาลรวม', unit:'ตัน', dir:'hi', h:95, zero:true, fmtF:fmt0, fmtS:v=>(v/1000).toFixed(1)+'k'},
+  {vals:D.ccs, color:'var(--s7)', name:'CCS', unit:'-', dir:'hi', h:75, line:true, fmtF:fmt2}
  ]);
 }
 function renderLoss(){
@@ -599,7 +634,7 @@ function renderLoss(){
  });
  g1+=`<text x="${padL}" y="14" font-size="10.5" fill="var(--sub)" font-weight="600">Overall Recovery (%)</text>`;
  // stacked losses
- const comps=[{k:'loss_bag',c:'#8d6e63',n:'ชานอ้อย'},{k:'loss_cake',c:'#c8b28e',n:'กากหม้อกรอง'},{k:'loss_fm',c:'#e8a13c',n:'โมลาสสุดท้าย'},{k:'loss_und',c:'#d16060',n:'หาสาเหตุไม่ได้'}];
+ const comps=[{k:'loss_bag',c:'var(--s1)',n:'ชานอ้อย'},{k:'loss_cake',c:'var(--s2)',n:'กากหม้อกรอง'},{k:'loss_fm',c:'var(--s3)',n:'โมลาสสุดท้าย'},{k:'loss_und',c:'var(--s4)',n:'หาสาเหตุไม่ได้'}];
  const H2=170, top=H1+6;
  const smx=Math.max(...D.loss_tot)*1.06;
  let g2='';
@@ -623,31 +658,31 @@ function renderLoss(){
 
 /* ===== process cards ===== */
 const PROCS = [
- {name:'หีบสกัด (Milling)', ico:'⚙️', ms:[
+ {name:'หีบสกัด (Milling)', ico:'⚙️', ac:'var(--s1)', ms:[
    {k:'extraction',n:'Extraction % pol',u:'%',dir:'hi',t:97,tl:'>97'},
    {k:'pol_bag',n:'Pol % ชานอ้อย',u:'%',dir:'lo',t:1.61,tl:'<1.61'},
    {k:'moist_bag',n:'ความชื้นชานอ้อย',u:'%',dir:'lo',t:50,tl:'<50'},
    {k:'pi',n:'Preparation Index',u:'',dir:'hi',t:92,tl:'>92'},
    {k:'mill1',n:'ลูกหีบแรก Ext.%pol',u:'%',dir:'hi',t:80,tl:'>80'}]},
- {name:'ทำใส (Clarification)', ico:'🧪', ms:[
+ {name:'ทำใส (Clarification)', ico:'🧪', ac:'var(--s2)', ms:[
    {k:'mj_purity',n:'Purity น้ำอ้อยรวม',u:'',dir:'hi',t:null,tl:'—'},
    {k:'turb',n:'Turbidity น้ำใส',u:'',dir:'lo',t:10,tl:'<10'},
    {k:'pdrop',n:'Purity drop น้ำอ้อย',u:'',dir:'lo',t:1.0,tl:'<1.0'},
    {k:'cake_pol',n:'Pol % กากหม้อกรอง',u:'%',dir:'lo',t:1.26,tl:'<1.26'}]},
- {name:'ต้ม–เคี่ยว–ปั่น (Boiling House)', ico:'🍯', ms:[
+ {name:'ต้ม–เคี่ยว–ปั่น (Boiling House)', ico:'🍯', ac:'var(--s3)', ms:[
    {k:'bhr',n:'BHR',u:'%',dir:'hi',t:86.04,tl:'86.04'},
    {k:'sjm',n:'SJM',u:'',dir:'hi',t:null,tl:'—'},
    {k:'fm_purity',n:'Purity โมลาสสุดท้าย',u:'',dir:'lo',t:33.10,tl:'<33.10'},
    {k:'loss_fm',n:'Loss ในโมลาส',u:'% pol',dir:'lo',t:7.72,tl:'7.72'}]},
- {name:'คุณภาพน้ำตาล VHP', ico:'🎯', ms:[
+ {name:'คุณภาพน้ำตาล VHP', ico:'🎯', ac:'var(--s4)', ms:[
    {k:'vhp_pol',n:'% Pol',u:'%',dir:'hi',t:99.2,tl:'>99.2'},
    {k:'vhp_moist',n:'% ความชื้น',u:'%',dir:'lo',t:0.18,tl:'<0.18'},
    {k:'vhp_col',n:'สี (ICUMSA)',u:'IU',dir:'lo',t:1500,tl:'<1,500'}]},
- {name:'พลังงานและไอน้ำ', ico:'⚡', ms:[
+ {name:'พลังงานและไอน้ำ', ico:'⚡', ac:'var(--s7)', ms:[
    {k:'steam',n:'ไอน้ำ/ตันอ้อย',u:'kg',dir:'lo',t:450,tl:'<450'},
    {k:'kwh_tc',n:'ไฟฟ้าที่ใช้/ตันอ้อย',u:'kWh',dir:'lo',t:null,tl:'—'},
    {k:'bag_sur',n:'ชานอ้อยเหลือ % อ้อย',u:'%',dir:'hi',t:1.37,tl:'1.37'}]},
- {name:'เวลาเดินเครื่องและกำลังหีบ', ico:'⏱️', ms:[
+ {name:'เวลาเดินเครื่องและกำลังหีบ', ico:'⏱️', ac:'var(--a5)', ms:[
    {k:'tch',n:'อ้อยเข้าหีบ/ชม. (TCH)',u:'ตัน',dir:'hi',t:297,tl:'297'},
    {k:'time_eff',n:'Time Efficiency',u:'%',dir:'hi',t:93.97,tl:'93.97'},
    {k:'mech_eff',n:'Mechanical Eff.',u:'%',dir:'hi',t:98.67,tl:'98.67'},
@@ -671,7 +706,7 @@ document.getElementById('procRow').innerHTML = PROCS.map(p=>{
    <td class="tg">เกณฑ์ ${m.tl}<br>ดีสุด ${f(v[bi])} (${YEARS[bi].slice(2)})</td>
   </tr>`;
  }).join('');
- return `<div class="card proc"><h3><span class="ico">${p.ico}</span>${p.name} <span class="muted" style="font-weight:400;margin-left:auto">ค่าปี 25/26</span></h3><table class="mt">${rows}</table></div>`;
+ return `<div class="card proc" style="--ac:${p.ac}"><h3><span class="ico">${p.ico}</span>${p.name} <span class="muted" style="font-weight:400;margin-left:auto">ค่าปี 25/26</span></h3><table class="mt">${rows}</table></div>`;
 }).join('');
 
 /* ===== heatmap ===== */
@@ -691,9 +726,12 @@ const HM = [
 ];
 function hmColor(v,vals,dir){
  const mn=Math.min(...vals),mx=Math.max(...vals);
- let t=mx===mn?0.5:(v-mn)/(mx-mn); if(dir==='lo') t=1-t;
- // t=1 good(green) t=0 bad(red) — pastel scale
- const h=t*120; return `hsl(${h.toFixed(0)},52%,${(90-t*8).toFixed(0)}%)`;
+ let t=mx===mn?0.5:(v-mn)/(mx-mn); if(dir==='lo') t=1-t;   // t=1 ดีสุด, t=0 แย่สุด
+ // diverging teal ↔ red ผ่านกลางเป็นสีกลาง — เลือกคู่นี้เพราะแยกออกจากกันได้แม้ตาบอดสี (แดง–เขียวล้วนแยกไม่ออก)
+ const good=[15,118,110], bad=[208,59,59];
+ const s=Math.abs(t-0.5)*2, tgt=t>=0.5?good:bad, a=0.06+0.62*s;
+ const mix=i=>Math.round(255+(tgt[i]-255)*a);
+ return `rgb(${mix(0)},${mix(1)},${mix(2)})`;
 }
 (function(){
  let html='<table class="hm"><tr><th class="rowh">ตัวชี้วัด</th>'+YEARS.map(y=>`<th>${y.slice(2)}</th>`).join('')+'</tr>';
@@ -815,6 +853,9 @@ document.getElementById('chips').innerHTML='<span class="muted" style="align-sel
 }).join('');
 document.querySelectorAll('.chips .ch').forEach(el=>el.addEventListener('click',()=>openDetail(el.dataset.k)));
 
+/* สีประจำหมวด — ไล่ตามลำดับที่ปรากฏบนหน้า */
+document.querySelectorAll('.sec').forEach((el,i)=>el.style.setProperty('--ac',`var(--a${(i%8)+1})`));
+
 /* smooth scroll สำหรับ nav */
 document.querySelectorAll('.topbar nav a').forEach(a=>a.addEventListener('click',e=>{
  const t=document.querySelector(a.getAttribute('href'));
@@ -878,7 +919,7 @@ document.getElementById('cmpCsv').addEventListener('click',()=>{
  const W=560,H=250,padL=8,padB=64,bw=(W-2*padL)/items.length;
  const mx=items[0].v*1.15;
  const y=v=>14+(H-padB-14)*(1-v/mx);
- const GC={'เครื่องกล/ไฟฟ้า':'#c0563f','โรงต้ม':'#d99a3c','อื่น ๆ':'#9aa3ad'};
+ const GC={'เครื่องกล/ไฟฟ้า':'var(--s1)','โรงต้ม':'var(--s2)','อื่น ๆ':'var(--s3)'};
  let g='',acc=0,pts=[];
  items.forEach((it,i)=>{
   const x=padL+bw*i+bw*0.16,w=bw*0.68,yy=y(it.v);
@@ -913,7 +954,7 @@ document.getElementById('cmpCsv').addEventListener('click',()=>{
  let g2='';
  ci.forEach((c,i)=>{
   const x0=8+bw2*i;
-  [[c.v[0],'#9aa3ad',0],[c.v[1],'var(--bad)',1]].forEach(([v,col,j])=>{
+  [[c.v[0],'var(--s1)',0],[c.v[1],'var(--s2)',1]].forEach(([v,col,j])=>{
    const x=x0+bw2*0.14+j*bw2*0.36,w=bw2*0.33,yy=y2(v);
    g2+=`<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(0.5,H2-pB-yy).toFixed(1)}" rx="3" fill="${col}"><title>${c.n} — ${S.years[j]}: ${v.toFixed(2)} ชม.</title></rect>`;
    if(v>0) g2+=`<text x="${(x+w/2).toFixed(1)}" y="${(yy-4).toFixed(1)}" font-size="8.5" text-anchor="middle" fill="var(--sub)">${v.toFixed(1)}</text>`;
@@ -937,21 +978,22 @@ document.getElementById('cmpCsv').addEventListener('click',()=>{
   {l:'ความชื้นเชื้อเพลิงก่อนเข้าเตา',v:W.fuel_moist,u:'%',dec:2,dir:'lo'},
   {l:'ชานอ้อยที่ใช้ต่อไฟฟ้า 1 kW',v:W.bag_per_kw,u:'kg',dec:3,dir:'lo'}
  ];
- document.getElementById('utilCards').innerHTML=cards.map(c=>{
+ const UAC=['var(--s1)','var(--s1)','var(--s7)','var(--s7)','var(--s7)','var(--s3)','var(--s2)','var(--s2)'];
+ document.getElementById('utilCards').innerHTML=cards.map((c,ci)=>{
   const cur=c.v[li], prev=c.v[li-1], d=cur-prev;
   let cls='flat',arrow='—';
   if(c.dir!=='two'&&Math.abs(d)>1e-9){const good=c.dir==='hi'?d>0:d<0;cls=good?'up':'dn';arrow=d>0?'▲':'▼';}
   const pct=prev!==0?Math.abs(d/prev*100).toFixed(1)+'%':'—';
-  return `<div class="utl"><div class="l">${c.l}</div><div class="n">${fmtBy(cur,c.dec)} <small>${c.u}</small></div>
+  return `<div class="utl" style="--ac:${UAC[ci]}"><div class="l">${c.l}</div><div class="n">${fmtBy(cur,c.dec)} <small>${c.u}</small></div>
    <div class="d"><span class="${cls}" style="border-radius:5px;padding:1px 6px">${arrow} ${pct}</span> <span class="muted">vs ${W.years[li-1]}</span></div></div>`;
  }).join('');
 
  // grouped trend chart: water/cane, kwh/cane, fuel moisture, steam per bagasse (indexed)
  const series=[
-  {n:'น้ำดิบ (m³/ตันอ้อย)',v:W.water_per_cane,c:'#3b82f6',dec:3},
-  {n:'ไฟฟ้าใช้ (kWh/ตันอ้อย)',v:W.kwh_per_cane,c:'#7c3aed',dec:2},
-  {n:'ความชื้นเชื้อเพลิง (%)',v:W.fuel_moist,c:'#c0563f',dec:2},
-  {n:'ไอน้ำ/ชานอ้อย (kg/kg)',v:W.steam_per_bag,c:'var(--teal)',dec:3}
+  {n:'น้ำดิบ (m³/ตันอ้อย)',v:W.water_per_cane,c:'var(--s1)',dec:3},
+  {n:'ไฟฟ้าใช้ (kWh/ตันอ้อย)',v:W.kwh_per_cane,c:'var(--s7)',dec:2},
+  {n:'ความชื้นเชื้อเพลิง (%)',v:W.fuel_moist,c:'var(--s2)',dec:2},
+  {n:'ไอน้ำ/ชานอ้อย (kg/kg)',v:W.steam_per_bag,c:'var(--s3)',dec:3}
  ];
  const W2=560,H2=95*series.length+22,padL=10;
  let g='',yCur=0;

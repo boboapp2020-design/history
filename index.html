@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitr Lao — เปรียบเทียบการผลิตน้ำตาล 12 ฤดูหีบ (2014/15–2025/26)</title>
+<style>
+:root{
+  --bg:#f7f5f0; --card:#ffffff; --ink:#29323c; --sub:#68727e; --line:#e7e3da;
+  --teal:#0f766e; --teal-soft:#e0f0ee; --gold:#d97706; --gold-soft:#fdf3e3;
+  --good:#15803d; --good-soft:#e8f5ec; --bad:#b91c1c; --bad-soft:#fbeaea;
+  --warn:#b45309; --warn-soft:#fdf0dd; --grid:#eceae4;
+  --r:14px; --shadow:0 1px 3px rgba(41,50,60,.07),0 4px 14px rgba(41,50,60,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI','Leelawadee UI',Tahoma,sans-serif;font-size:14px;line-height:1.5;padding:20px 16px 40px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:22px;font-weight:700}
+h2{font-size:16px;font-weight:700;margin-bottom:2px}
+.muted{color:var(--sub);font-size:12.5px}
+.hdr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;justify-content:space-between;margin-bottom:6px}
+.hdr .stamp{text-align:right;font-size:12.5px;color:var(--sub)}
+.badge{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:600;margin-left:6px;vertical-align:middle}
+.search{position:relative;margin:12px 0 14px}
+.search input{width:100%;max-width:560px;font:inherit;font-size:14px;padding:9px 14px 9px 38px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none;box-shadow:var(--shadow)}
+.search input:focus{border-color:var(--teal)}
+.search .sicon{position:absolute;left:13px;top:9px;color:var(--sub);font-size:15px}
+.sug{position:absolute;z-index:30;top:calc(100% + 4px);left:0;width:100%;max-width:560px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(41,50,60,.14);max-height:340px;overflow-y:auto;display:none}
+.sug.open{display:block}
+.sug .si{padding:8px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.sug .si:hover,.sug .si.act{background:var(--teal-soft)}
+.sug .si .grp{color:var(--sub);font-size:11px;white-space:nowrap}
+.detail{display:none;margin-bottom:14px}
+.detail.open{display:block}
+.detail .dhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;justify-content:space-between}
+.detail .dclose{cursor:pointer;border:none;background:#f0efe9;color:var(--sub);border-radius:8px;padding:4px 12px;font:inherit;font-size:12px}
+.detail .dstats{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0 4px;font-size:12.5px}
+.detail .dstats b{font-size:16px}
+.detail .dstats .ds{color:var(--sub)}
+table.dt{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.dt th{color:var(--sub);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th:first-child{text-align:left}
+table.dt td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+table.dt td:first-child{text-align:left;font-weight:600}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px}
+.kpi .lbl{font-size:12.5px;color:var(--sub);font-weight:600}
+.kpi .val{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:1px 0 0}
+.kpi .val small{font-size:13px;color:var(--sub);font-weight:600}
+.kpi .deltas{margin:4px 0 6px;font-size:12px}
+.kpi .deltas span{display:inline-block;margin-right:8px;border-radius:6px;padding:1px 7px;font-weight:600}
+.up{background:var(--good-soft);color:var(--good)} .dn{background:var(--bad-soft);color:var(--bad)} .flat{background:#f0f0ee;color:var(--sub)}
+.kpi .tgt{font-size:11.5px;color:var(--sub);margin-top:5px}
+.charts2{grid-template-columns:1.15fr 1fr;margin-bottom:14px}
+@media(max-width:960px){.charts2{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--sub);margin:6px 0 2px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.procs{grid-template-columns:repeat(auto-fit,minmax(330px,1fr));margin-bottom:14px}
+.proc h3{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.proc h3 .ico{width:26px;height:26px;border-radius:8px;background:var(--teal-soft);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+table.mt{width:100%;border-collapse:collapse;font-size:12.5px}
+table.mt td{padding:5px 4px;border-top:1px solid var(--grid);vertical-align:middle}
+table.mt tr:first-child td{border-top:none}
+.mt .nm{color:var(--ink);font-weight:600;width:34%}
+.mt .vv{font-weight:700;text-align:right;white-space:nowrap}
+.mt .un{color:var(--sub);font-weight:400;font-size:11px}
+.mt .tg{color:var(--sub);font-size:11px;text-align:right;white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.dot.g{background:var(--good)} .dot.y{background:#eab308} .dot.r{background:var(--bad)} .dot.n{background:#c9cdd2}
+.hm-wrap{overflow-x:auto;margin-bottom:14px}
+table.hm{border-collapse:separate;border-spacing:2px;font-size:12px;min-width:900px;width:100%}
+table.hm th{font-weight:600;color:var(--sub);padding:4px 6px;text-align:center;font-size:11.5px}
+table.hm th.rowh{text-align:left}
+table.hm td{padding:5px 6px;text-align:center;border-radius:6px;font-weight:600;white-space:nowrap}
+table.hm td.rowh{background:none;text-align:left;font-weight:700;color:var(--ink)}
+.two{grid-template-columns:1.1fr 1fr;margin-bottom:14px}
+@media(max-width:960px){.two{grid-template-columns:1fr}}
+.ins{list-style:none}
+.ins li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--grid);font-size:13px}
+.ins li:first-child{border-top:none}
+.ins .no{flex:0 0 24px;height:24px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12.5px}
+.ins .no.warn{background:var(--warn-soft);color:var(--warn)}
+.ins .no.good{background:var(--good-soft);color:var(--good)}
+.rec{border-left:4px solid var(--teal);background:#fbfaf7;border-radius:8px;padding:9px 12px;margin-bottom:8px;font-size:13px}
+.rec b{display:block}
+.rec .who{font-size:11.5px;color:var(--sub);margin-top:2px}
+.rec .gain{display:inline-block;background:var(--gold-soft);color:var(--gold);border-radius:6px;padding:0 7px;font-weight:700;font-size:12px}
+footer{color:var(--sub);font-size:11.5px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+footer b{color:var(--ink)}
+svg text{font-family:'Segoe UI','Leelawadee UI',Tahoma,sans-serif}
+.hl rect.selbar{stroke:var(--ink);stroke-width:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <div>
+      <h1>เปรียบเทียบการผลิตน้ำตาล 12 ฤดูหีบ <span class="badge">2014/15 – 2025/26</span></h1>
+      <div class="muted">MITR LAO SUGAR CO.,LTD. — สรุปค่าสะสมทั้งฤดู (TO-DATE) จาก Daily Processing Status Report ฉบับสุดท้ายของแต่ละฤดูหีบ</div>
+    </div>
+    <div class="stamp">ข้อมูล ณ รายงานปิดฤดูของแต่ละปี (ล่าสุด 4 เม.ย. 2026)<br>จัดทำ 13 ส.ค. 2026</div>
+  </div>
+
+  <div class="search">
+    <span class="sicon">🔍</span>
+    <input id="q" type="text" placeholder="ค้นหาพารามิเตอร์รายตัว เช่น pol ชานอ้อย, โมลาส, steam, kWh, ชั่วโมงหยุด … (มีข้อมูลทั้งหมด 46 ตัว รวมที่ไม่ได้โชว์ในแดชบอร์ด)" autocomplete="off">
+    <div class="sug" id="sug"></div>
+  </div>
+
+  <div class="card detail" id="detail"></div>
+
+  <div class="grid kpis" id="kpiRow"></div>
+
+  <div class="grid charts2">
+    <div class="card">
+      <h2>ปริมาณอ้อยเข้าหีบ · น้ำตาลผลิตได้ · CCS</h2>
+      <div class="muted">แท่ง = ตัน (สะสมทั้งฤดู) · เส้น = CCS ของโรงงาน (แยกแผง ไม่ใช้แกนคู่)</div>
+      <div class="legend"><span><i style="background:var(--teal)"></i>อ้อยเข้าหีบ (ตัน)</span><span><i style="background:var(--gold)"></i>น้ำตาลรวมทุกชนิด (ตัน)</span><span><i style="background:#7c3aed"></i>CCS</span></div>
+      <div id="chProd"></div>
+    </div>
+    <div class="card">
+      <h2>Overall Recovery และโครงสร้างความสูญเสีย (% pol ในอ้อย)</h2>
+      <div class="muted">Recovery + Loss รวม = 100 เสมอ · แท่งซ้อนแยกว่าสูญเสียไปที่ใด</div>
+      <div class="legend"><span><i style="background:#8d6e63"></i>ชานอ้อย</span><span><i style="background:#c8b28e"></i>กากหม้อกรอง</span><span><i style="background:#e8a13c"></i>โมลาสสุดท้าย</span><span><i style="background:#d16060"></i>หาสาเหตุไม่ได้ (Undet.)</span><span><i style="background:var(--teal)"></i>Recovery (เส้น แผงบน)</span></div>
+      <div id="chLoss"></div>
+    </div>
+  </div>
+
+  <div class="grid procs" id="procRow"></div>
+
+  <div class="card hm-wrap">
+    <h2>Heatmap 12 ปี × ตัวชี้วัดหลัก</h2>
+    <div class="muted" style="margin-bottom:8px">สีเทียบภายใน 12 ปีของตัวชี้วัดนั้น ๆ ตามทิศทางดี–แย่ (เขียว = ดีสุดในรอบ 12 ปี, แดง = แย่สุด) · ★ = ดีสุด · ▼ = แย่สุด</div>
+    <div id="hmBox"></div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h2>จุดสังเกตสำคัญ</h2>
+      <ul class="ins" id="insList"></ul>
+    </div>
+    <div class="card">
+      <h2>คำแนะนำ — เรียงตามผลกระทบ (ตันน้ำตาลที่มีโอกาสได้คืน)</h2>
+      <div class="muted" style="margin-bottom:8px">วิธีคิดผลกระทบ: น้ำตาลจริงปี 25/26 ÷ Recovery × ส่วนต่าง (≈ 978 ตันน้ำตาล ต่อ Recovery 1 จุด)</div>
+      <div id="recBox"></div>
+    </div>
+  </div>
+
+  <footer>
+    <b>ที่มาข้อมูลและหมายเหตุความถูกต้อง</b><br>
+    • ตัวเลขทุกค่าเป็นคอลัมน์ TO-DATE จากรายงานฉบับสุดท้ายของแต่ละฤดู: 26 มี.ค. 2015 · 9 มี.ค. 2016 · 22 เม.ย. 2017 · 25 มี.ค. 2018 · 31 มี.ค. 2019 · 27 มี.ค. 2020 · 9 มี.ค. 2021 · 13 มี.ค. 2022 · 24 เม.ย. 2023 · 29 มี.ค. 2024 · 26 มี.ค. 2025 · 4 เม.ย. 2026 — ปี 2015/16, 2020/21 และ 2021/22 รายงานฉบับสุดท้ายในชุดไฟล์อาจอยู่ก่อนวันปิดหีบจริงเล็กน้อย<br>
+    • ไฟล์ชื่อ "Daily Report 2021-23.xlsx" ภายในระบุ CROP YEAR 2022/23 จึงแสดงเป็นฤดู 2022/23<br>
+    • เกณฑ์ (target) ทุกตัวมาจากคอลัมน์ TARGET ในรายงานโรงงานฤดู 2025/26 — ไม่ได้ตั้งขึ้นเอง<br>
+    • ตรวจทานความถูกต้องแล้ว: Recovery + Loss รวม = 100 ทุกปี · Loss กากหม้อกรอง = กากหม้อกรอง%อ้อย × Pol%กาก ÷ Pol%อ้อย ตรงทุกปี · น้ำตาลรวม ÷ อ้อย = %น้ำตาลต่ออ้อย ตรงทุกปี<br>
+    • "น้ำตาลรวม" รวมทุกชนิด (VHP + DCR/Organic + อื่น ๆ) — สัดส่วน VHP ต่างกันมากในบางปี (เช่น 2021/22 ผลิต DCR เป็นหลัก) การเทียบข้ามปีจึงใช้น้ำตาลรวมเป็นหลัก
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ===== ข้อมูลสะสมทั้งฤดู (TO-DATE) — สกัดและตรวจทานจากรายงานจริง ===== */
+const YEARS = ["2014-15","2015-16","2016-17","2017-18","2018-19","2019-20","2020-21","2021-22","2022-23","2023-24","2024-25","2025-26"];
+const D = {
+ cane:      [371508.11,323053.86,443462.15,496275.98,568931.77,495286.65,337001.11,414982.00,562058.68,487665.16,504680.22,633987.58],
+ sugar:     [44931.83,39747.11,55187.95,62982.10,72179.95,66944.63,45156.19,56471.78,75308.68,61537.40,63353.00,76557.26],
+ yield_pct: [12.09,12.30,12.44,12.69,12.69,13.52,13.40,13.61,13.40,12.62,12.55,12.08],
+ ccs:       [13.62,13.45,13.83,14.01,14.16,15.00,15.13,14.88,15.10,13.64,13.70,13.85],
+ pol_cane:  [15.35,15.01,15.42,15.47,15.67,16.37,16.32,16.12,16.40,15.26,15.25,15.34],
+ fiber:     [13.65,14.26,13.98,13.99,13.73,13.64,14.18,14.62,14.58,13.75,13.99,14.24],
+ burnt:     [23.64,10.17,9.99,7.94,12.96,4.24,0.57,2.89,11.12,3.65,5.24,5.01],
+ recovery:  [78.19,81.36,80.12,81.53,80.32,82.09,81.69,84.16,81.30,82.32,81.83,78.24],
+ loss_bag:  [3.85,3.93,3.09,3.38,3.01,3.10,2.86,2.99,2.72,2.77,2.97,3.03],
+ loss_cake: [0.29,0.24,0.23,0.25,1.21,0.35,0.42,0.22,0.26,0.28,0.48,0.47],
+ loss_fm:   [9.77,8.11,9.55,7.72,9.34,8.81,7.67,6.76,8.58,10.67,9.61,10.24],
+ loss_und:  [7.89,6.36,7.00,7.12,6.12,5.66,7.36,5.87,7.13,3.97,5.10,8.02],
+ loss_tot:  [21.81,18.64,19.88,18.47,19.68,17.91,18.31,15.84,18.70,17.68,18.17,21.76],
+ extraction:[96.15,96.05,96.88,96.62,96.99,96.90,97.12,97.01,97.28,97.21,97.03,96.97],
+ pol_bag:   [1.98,1.95,1.67,1.79,1.67,1.77,1.66,1.66,1.55,1.57,1.64,1.75],
+ moist_bag: [51.60,50.64,49.04,49.73,48.89,50.02,47.82,47.30,47.28,47.21,47.03,43.98],
+ pi:        [94.40,92.92,92.80,94.24,92.65,92.36,92.55,92.45,93.61,94.86,93.19,92.58],
+ mill1:     [77.53,75.47,80.60,78.99,80.03,79.87,80.09,80.80,78.93,78.85,77.06,79.79],
+ imb_fiber: [295.70,325.22,246.31,235.77,242.86,273.04,268.08,270.17,244.17,254.46,242.23,242.99],
+ mj_purity: [82.20,83.12,83.66,84.74,84.25,86.21,87.73,87.40,86.81,83.52,84.11,84.56],
+ turb:      [14,13,12,10,12,39,19,11,12,10.27,11.03,12.25],
+ pdrop:     [1.02,0.84,0.65,0.82,0.76,0.79,0.72,0.71,0.73,0.79,0.81,1.02],
+ cake_pol:  [1.26,0.95,0.97,0.92,4.65,1.51,1.54,0.92,1.02,1.11,1.88,2.14],
+ bhr:       [81.30,84.70,82.62,84.39,82.79,84.66,84.02,86.75,83.53,83.22,83.04,79.52],
+ sjm:       [88.14,89.77,89.66,89.90,89.85,90.56,91.41,91.59,91.16,88.63,90.09,89.67],
+ fm_purity: [36.01,34.12,35.28,36.56,35.68,37.74,38.69,37.19,37.35,36.91,34.92,36.63],
+ fm_pct:    [4.74,4.09,4.83,3.77,4.81,4.41,3.76,3.38,4.35,5.06,4.86,5.01],
+ vhp_pol:   [99.21,99.25,99.22,99.31,99.19,99.36,99.41,99.64,99.36,99.15,99.23,99.19],
+ vhp_moist: [0.14,0.15,0.17,0.13,0.13,0.11,0.11,0.10,0.13,0.11,0.13,0.26],
+ vhp_col:   [1154,1040,943,884,1048,995,820,789,992,830,1072,936],
+ steam:     [528.54,566.60,581.57,473.66,442.43,461.09,500.41,497.04,472.69,493.33,458.53,525.99],
+ kwh_tc:    [32.72,33.49,38.79,34.46,36.35,37.68,36.58,34.40,34.22,38.31,36.14,35.78],
+ bag_sur:   [0.26,-1.48,-4.95,0.72,-1.30,-0.53,4.39,5.62,6.83,3.55,4.99,2.19],
+ tch:       [171.08,158.89,170.79,210.32,200.76,185.25,187.55,207.00,197.47,205.51,229.90,274.79],
+ time_eff:  [84.30,90.12,87.25,88.58,85.45,89.12,92.43,87.93,87.36,88.28,86.29,83.87],
+ mech_eff:  [95.13,97.13,93.63,96.62,93.55,97.24,99.47,98.62,97.62,98.80,99.40,94.54],
+ hrs_crush: [2171.53,2033.18,2596.58,2359.67,2833.83,2673.58,1796.83,2004.75,2846.25,2373.00,2195.18,2307.17],
+ hrs_nocane:[168.42,75.50,49.08,78.25,124.08,179.25,78.25,77.58,188.67,127.67,105.67,122.20],
+ vhp_tons:  [41437.79,32672.81,47077.66,49058.19,62999.86,46644.42,18680.12,5235.31,46289.95,31063.08,41304.93,47408.76],
+ yield96:   [93.06,95.85,94.30,95.14,93.92,94.86,93.40,96.56,93.46,97.53,96.24,91.64],
+ ccs_yield: [88.81,91.49,89.97,90.56,89.63,90.10,88.57,91.42,88.72,92.52,91.62,87.16],
+ fm_tons:   [17622.97,13199.71,21421.01,18718.97,27341.54,21859.67,12681.96,14018.65,24437.89,24667.17,24538.59,31737.52],
+ cake_tons: [13260.86,12155.49,16509.26,20593.38,23281.09,18508.61,14982.45,16275.78,23624.38,18524.96,19719.57,21332.32],
+ cake_pct:  [3.57,3.76,3.72,4.15,4.09,3.74,4.45,3.92,4.20,3.80,3.91,3.36],
+ bagasse_pct:[29.86,30.52,28.85,29.30,28.15,28.71,28.35,29.06,28.81,27.21,27.68,26.58],
+ bag_used:  [29.60,32.00,33.80,28.58,29.45,29.24,23.97,23.44,21.98,23.66,22.68,24.39],
+ steam_prod:[247385,232618,344727,326243,385360,334595,197142,240430,305528,285778,284798,412499],
+ kwh_gen:   [15924571,14830378,35422675,34710754,43822351,38525532,16624678,20591579,24846724,27072756,25321051,36302476],
+ hrs_open:  [2576,2256,2976,2664,3316.5,3000,1944,2280,3258.03,2688,2544,2751],
+ hrs_avail: [2282.77,2093.27,2773.25,2442.33,3029.25,2749.58,1806.42,2032.75,2915.70,2401.92,2208.42,2440.30],
+ mj_brix:   [16.25,14.95,16.88,17.00,17.16,16.97,16.47,16.20,17.22,16.73,16.82,16.52]
+};
+const N = YEARS.length, LAST = N-1;
+/* ===== แคตตาล็อกพารามิเตอร์ทั้งหมด (ใช้กับช่องค้นหา) ===== */
+const CAT = [
+ {k:'cane',th:'อ้อยเข้าหีบ',en:'Tons Cane Crushed',u:'ตัน',dir:'hi',t:'650,000 (25/26)',g:'ภาพรวม',dec:0},
+ {k:'sugar',th:'น้ำตาลรวมทุกชนิด',en:'Total Sugar Weight',u:'ตัน',dir:'hi',t:'79,056 (25/26)',g:'ภาพรวม',dec:0},
+ {k:'vhp_tons',th:'น้ำตาล VHP',en:'VHP Sugar Weight',u:'ตัน',dir:'hi',t:'49,810 (25/26)',g:'ภาพรวม',dec:0},
+ {k:'yield_pct',th:'ผลผลิตน้ำตาล % อ้อย',en:'% Cane as TELQ Sugar',u:'%',dir:'hi',t:'12.16',g:'ภาพรวม',dec:2},
+ {k:'yield96',th:'ผลผลิตเทียบมาตรฐาน 96 pol/10 CCS',en:'% Cane as 96 Pol 10 CCS',u:'%',dir:'hi',t:'97.46',g:'ภาพรวม',dec:2},
+ {k:'ccs_yield',th:'ผลผลิตเทียบ % CCS',en:'% CCS Yield',u:'%',dir:'hi',t:'87.82',g:'ภาพรวม',dec:2},
+ {k:'ccs',th:'CCS ของโรงงาน',en:'C.C.S. of Factory',u:'',dir:'hi',t:'13.85',g:'คุณภาพอ้อย',dec:2},
+ {k:'pol_cane',th:'Pol % อ้อย',en:'Pol % Cane',u:'%',dir:'hi',t:'15.30',g:'คุณภาพอ้อย',dec:2},
+ {k:'fiber',th:'ไฟเบอร์ % อ้อย',en:'Fiber % Cane',u:'%',dir:'two',t:'—',g:'คุณภาพอ้อย',dec:2},
+ {k:'burnt',th:'อ้อยไฟไหม้ % ',en:'% Burnt Cane',u:'%',dir:'lo',t:'<3',g:'คุณภาพอ้อย',dec:2},
+ {k:'recovery',th:'Overall Recovery',en:'Overall Recovery',u:'%',dir:'hi',t:'83.46',g:'Recovery & Loss',dec:2},
+ {k:'loss_tot',th:'ความสูญเสียรวม',en:'Total Losses',u:'% pol',dir:'lo',t:'16.54',g:'Recovery & Loss',dec:2},
+ {k:'loss_bag',th:'Loss ในชานอ้อย',en:'Loss in Bagasse',u:'% pol',dir:'lo',t:'3.00',g:'Recovery & Loss',dec:2},
+ {k:'loss_cake',th:'Loss ในกากหม้อกรอง',en:'Loss in Filter Cake',u:'% pol',dir:'lo',t:'0.33',g:'Recovery & Loss',dec:2},
+ {k:'loss_fm',th:'Loss ในโมลาสสุดท้าย',en:'Loss in Final Molasses',u:'% pol',dir:'lo',t:'7.72',g:'Recovery & Loss',dec:2},
+ {k:'loss_und',th:'Loss หาสาเหตุไม่ได้',en:'Undetermined Losses',u:'% pol',dir:'lo',t:'5.49',g:'Recovery & Loss',dec:2},
+ {k:'bhr',th:'Boiling House Recovery (BHR)',en:'BHR',u:'%',dir:'hi',t:'86.04',g:'Recovery & Loss',dec:2},
+ {k:'sjm',th:'SJM',en:'SJM',u:'',dir:'hi',t:'—',g:'Recovery & Loss',dec:2},
+ {k:'extraction',th:'การสกัด Extraction % pol',en:'Extraction % Pol in Cane',u:'%',dir:'hi',t:'>97',g:'หีบสกัด',dec:2},
+ {k:'mill1',th:'ลูกหีบแรก Extraction',en:'First Mill Extraction % Pol',u:'%',dir:'hi',t:'>80',g:'หีบสกัด',dec:2},
+ {k:'pi',th:'Preparation Index (PI)',en:'Preparation Index',u:'',dir:'hi',t:'>92',g:'หีบสกัด',dec:2},
+ {k:'pol_bag',th:'Pol % ชานอ้อย',en:'Pol % Bagasse',u:'%',dir:'lo',t:'<1.61',g:'หีบสกัด',dec:2},
+ {k:'moist_bag',th:'ความชื้นชานอ้อย',en:'Moisture % Bagasse',u:'%',dir:'lo',t:'<50',g:'หีบสกัด',dec:2},
+ {k:'bagasse_pct',th:'ชานอ้อย % อ้อย',en:'Bagasse % Cane',u:'%',dir:'two',t:'28.50',g:'หีบสกัด',dec:2},
+ {k:'imb_fiber',th:'น้ำ Imbibition % ไฟเบอร์',en:'Imbibition % Fiber',u:'%',dir:'two',t:'—',g:'หีบสกัด',dec:1},
+ {k:'tch',th:'อ้อยเข้าหีบต่อชั่วโมง (TCH)',en:'Tons Cane Crushed per Hour',u:'ตัน/ชม.',dir:'hi',t:'297',g:'หีบสกัด',dec:1},
+ {k:'mj_purity',th:'Purity น้ำอ้อยรวม',en:'Mixed Juice Purity',u:'',dir:'hi',t:'—',g:'ทำใส',dec:2},
+ {k:'mj_brix',th:'Brix น้ำอ้อยรวม',en:'Mixed Juice % Brix',u:'',dir:'two',t:'>15',g:'ทำใส',dec:2},
+ {k:'turb',th:'Turbidity น้ำใส',en:'Clarified Juice Turbidity',u:'',dir:'lo',t:'<10',g:'ทำใส',dec:1},
+ {k:'pdrop',th:'Purity drop ของน้ำอ้อย',en:'Purity Drop of Cane Juice',u:'',dir:'lo',t:'<1.0',g:'ทำใส',dec:2},
+ {k:'cake_tons',th:'กากหม้อกรอง (น้ำหนัก)',en:'Filter Cake Weight',u:'ตัน',dir:'two',t:'28,800 (25/26)',g:'ทำใส',dec:0},
+ {k:'cake_pct',th:'กากหม้อกรอง % อ้อย',en:'Filter Cake % Cane',u:'%',dir:'lo',t:'4.00',g:'ทำใส',dec:2},
+ {k:'cake_pol',th:'Pol % กากหม้อกรอง',en:'Filter Cake % Pol',u:'%',dir:'lo',t:'<1.26',g:'ทำใส',dec:2},
+ {k:'fm_tons',th:'โมลาสสุดท้าย (น้ำหนัก)',en:'Final Molasses Weight',u:'ตัน',dir:'lo',t:'27,300 (25/26)',g:'ต้ม–เคี่ยว',dec:0},
+ {k:'fm_pct',th:'โมลาสสุดท้าย % อ้อย',en:'Final Molasses % Cane',u:'%',dir:'lo',t:'<4.20',g:'ต้ม–เคี่ยว',dec:2},
+ {k:'fm_purity',th:'Purity โมลาสสุดท้าย',en:'Final Molasses Purity',u:'',dir:'lo',t:'<33.10',g:'ต้ม–เคี่ยว',dec:2},
+ {k:'vhp_pol',th:'น้ำตาล VHP % Pol',en:'VHP Sugar % Pol',u:'%',dir:'hi',t:'>99.2',g:'คุณภาพน้ำตาล',dec:2},
+ {k:'vhp_moist',th:'น้ำตาล VHP % ความชื้น',en:'VHP Sugar % Moisture',u:'%',dir:'lo',t:'<0.18',g:'คุณภาพน้ำตาล',dec:2},
+ {k:'vhp_col',th:'น้ำตาล VHP สี ICUMSA',en:'VHP Sugar Colour',u:'IU',dir:'lo',t:'<1,500',g:'คุณภาพน้ำตาล',dec:0},
+ {k:'steam',th:'ไอน้ำต่อตันอ้อย',en:'Average Steam per Ton Cane',u:'kg',dir:'lo',t:'<450',g:'พลังงาน',dec:1},
+ {k:'steam_prod',th:'ไอน้ำที่ผลิต (รวมทั้งฤดู)',en:'Tons Steam Produced',u:'ตัน',dir:'two',t:'—',g:'พลังงาน',dec:0},
+ {k:'kwh_gen',th:'ไฟฟ้าที่ผลิต (รวมทั้งฤดู)',en:'kWh Generated',u:'kWh',dir:'two',t:'—',g:'พลังงาน',dec:0},
+ {k:'kwh_tc',th:'ไฟฟ้าที่ใช้ต่อตันอ้อย',en:'kWh Used per Ton Cane',u:'kWh',dir:'lo',t:'—',g:'พลังงาน',dec:2},
+ {k:'bag_used',th:'ชานอ้อยที่ใช้ % อ้อย',en:'Bagasse Used % Cane',u:'%',dir:'lo',t:'27.13',g:'พลังงาน',dec:2},
+ {k:'bag_sur',th:'ชานอ้อยเหลือ % อ้อย',en:'Bagasse Surplus % Cane',u:'%',dir:'hi',t:'1.37',g:'พลังงาน',dec:2},
+ {k:'hrs_open',th:'ชั่วโมงเปิดหีบ (Hours Open)',en:'Hours Open',u:'ชม.',dir:'two',t:'2,520 (25/26)',g:'เวลาเดินเครื่อง',dec:1},
+ {k:'hrs_avail',th:'ชั่วโมงพร้อมเดินเครื่อง',en:'Hours Available',u:'ชม.',dir:'two',t:'2,400 (25/26)',g:'เวลาเดินเครื่อง',dec:1},
+ {k:'hrs_crush',th:'ชั่วโมงหีบจริง',en:'Hours Actual Crushing',u:'ชม.',dir:'two',t:'2,368 (25/26)',g:'เวลาเดินเครื่อง',dec:1},
+ {k:'hrs_nocane',th:'ชั่วโมงหยุดรออ้อย',en:'Hours Stopped No Cane',u:'ชม.',dir:'lo',t:'—',g:'เวลาเดินเครื่อง',dec:1},
+ {k:'time_eff',th:'Overall Time Efficiency',en:'Overall Time Efficiency',u:'%',dir:'hi',t:'93.97',g:'เวลาเดินเครื่อง',dec:2},
+ {k:'mech_eff',th:'Mechanical Efficiency',en:'Mechanical Efficiency',u:'%',dir:'hi',t:'98.67',g:'เวลาเดินเครื่อง',dec:2}
+];
+const fmt0 = v => v.toLocaleString('en-US',{maximumFractionDigits:0});
+const fmt2 = v => v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const avg = a => a.reduce((s,v)=>s+v,0)/a.length;
+const argBest = (a,dir) => a.indexOf(dir==='hi'?Math.max(...a):Math.min(...a));
+const argWorst = (a,dir) => a.indexOf(dir==='hi'?Math.min(...a):Math.max(...a));
+let selYear = LAST;
+
+/* ===== KPI cards ===== */
+const KPIS = [
+ {k:'cane', name:'อ้อยเข้าหีบ', unit:'ตัน', dir:'hi', fmt:fmt0, target:'เป้ารายงาน 25/26: 650,000 ตัน'},
+ {k:'sugar', name:'น้ำตาลรวมทุกชนิด', unit:'ตัน', dir:'hi', fmt:fmt0, target:'เป้ารายงาน 25/26: 79,056 ตัน'},
+ {k:'yield_pct', name:'ผลผลิตน้ำตาล % อ้อย', unit:'%', dir:'hi', fmt:fmt2, target:'เป้ารายงาน 25/26: 12.16%'},
+ {k:'ccs', name:'CCS ของโรงงาน', unit:'', dir:'hi', fmt:fmt2, target:'เป้ารายงาน 25/26: 13.85'},
+ {k:'recovery', name:'Overall Recovery', unit:'%', dir:'hi', fmt:fmt2, target:'เป้ารายงาน 25/26: 83.46%'}
+];
+function spark(vals, dir, w, h){
+ const mn=Math.min(...vals), mx=Math.max(...vals), pad=3;
+ const x=i=>pad+i*(w-2*pad)/(N-1), y=v=>mx===mn?h/2:pad+(h-2*pad)*(1-(v-mn)/(mx-mn));
+ let p='M'+vals.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' L');
+ const bi=argBest(vals,dir), wi=argWorst(vals,dir);
+ return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+  <path d="${p}" fill="none" stroke="#9aa3ad" stroke-width="1.5"/>
+  <circle cx="${x(bi)}" cy="${y(vals[bi])}" r="3" fill="var(--good)"><title>ดีสุด ${YEARS[bi]}: ${vals[bi].toLocaleString()}</title></circle>
+  <circle cx="${x(wi)}" cy="${y(vals[wi])}" r="3" fill="var(--bad)"><title>แย่สุด ${YEARS[wi]}: ${vals[wi].toLocaleString()}</title></circle>
+  <circle cx="${x(LAST)}" cy="${y(vals[LAST])}" r="3.4" fill="var(--teal)" stroke="#fff" stroke-width="1"><title>${YEARS[LAST]}: ${vals[LAST].toLocaleString()}</title></circle>
+ </svg>`;
+}
+function deltaChip(cur, base, dir, label, pt){
+ const d = cur-base;
+ const good = dir==='hi' ? d>=0 : d<=0;
+ const cls = Math.abs(d)<1e-9?'flat':(good?'up':'dn');
+ const arrow = d>0?'▲':(d<0?'▼':'—');
+ const txt = pt ? Math.abs(d).toFixed(2)+' จุด' : (Math.abs(d)/base*100).toFixed(1)+'%';
+ return `<span class="${cls}" title="${label}: ${base.toLocaleString()}">${arrow} ${txt} ${label}</span>`;
+}
+document.getElementById('kpiRow').innerHTML = KPIS.map(s=>{
+ const v=D[s.k], cur=v[LAST], prev=v[LAST-1], mean=avg(v), bi=argBest(v,s.dir);
+ const isPt = s.k!=='cane' && s.k!=='sugar';
+ return `<div class="card kpi">
+  <div class="lbl">${s.name}</div>
+  <div class="val">${s.fmt(cur)} <small>${s.unit}</small></div>
+  <div class="deltas">${deltaChip(cur,prev,s.dir,'vs ปีก่อน',isPt)} ${deltaChip(cur,mean,s.dir,'vs เฉลี่ย 12 ปี',isPt)}</div>
+  ${spark(v,s.dir,190,40)}
+  <div class="tgt">${s.target}<br>ดีสุดในรอบ 12 ปี: <b>${s.fmt(v[bi])}</b> (${YEARS[bi]})</div>
+ </div>`;
+}).join('');
+
+/* ===== chart helpers ===== */
+function panelAxis(mn,mx){ // nice min/max
+ return [mn, mx];
+}
+function barPanel(box, series){ // series: [{vals,color,name,fmtF,line?}]
+ const W=560, padL=8, padR=8, bw=(W-padL-padR)/N;
+ let svg='';
+ let yCur=0;
+ const panels=series.map(s=>{
+  const H=s.h||90;
+  const mn=s.zero?0:Math.min(...s.vals)*0.985, mx=Math.max(...s.vals)*1.02;
+  const y=v=>yCur+8+(H-24)*(1-(v-mn)/(mx-mn));
+  let g='';
+  if(s.line){
+   let p='M'+s.vals.map((v,i)=>(padL+bw*i+bw/2).toFixed(1)+','+y(v).toFixed(1)).join(' L');
+   g+=`<path d="${p}" fill="none" stroke="${s.color}" stroke-width="2"/>`;
+   s.vals.forEach((v,i)=>{
+    g+=`<circle cx="${padL+bw*i+bw/2}" cy="${y(v)}" r="${i===selYear?4:2.6}" fill="${s.color}" ${i===selYear?'stroke="var(--ink)" stroke-width="1.3"':''}><title>${YEARS[i]} — ${s.name}: ${s.fmtF(v)}</title></circle>`;
+    if(i===argBest(s.vals,s.dir)||i===argWorst(s.vals,s.dir)||i===selYear){
+     g+=`<text x="${padL+bw*i+bw/2}" y="${y(v)-7}" font-size="9.5" text-anchor="middle" fill="var(--sub)">${s.fmtF(v)}</text>`;
+    }
+   });
+  } else {
+   s.vals.forEach((v,i)=>{
+    const x=padL+bw*i+bw*0.14, w=bw*0.72, yy=y(v), hh=yCur+8+(s.h-24)-yy+0;
+    g+=`<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1,hh).toFixed(1)}" rx="3" fill="${s.color}" ${i===selYear?'class="selbar" stroke="var(--ink)" stroke-width="1.5"':''} opacity="${i===selYear?1:.82}"><title>${YEARS[i]} — ${s.name}: ${s.fmtF(v)}</title></rect>`;
+    if(i===argBest(s.vals,s.dir)||i===argWorst(s.vals,s.dir)||i===selYear){
+     g+=`<text x="${padL+bw*i+bw/2}" y="${yy-3}" font-size="9.5" text-anchor="middle" fill="var(--sub)">${s.fmtS?s.fmtS(v):s.fmtF(v)}</text>`;
+    }
+   });
+  }
+  g+=`<text x="${padL}" y="${yCur+14}" font-size="10.5" fill="var(--sub)" font-weight="600">${s.name} (${s.unit})</text>`;
+  yCur+=(s.h||90);
+  return g;
+ });
+ // x labels
+ let xl='';
+ for(let i=0;i<N;i++) xl+=`<text x="${padL+bw*i+bw/2}" y="${yCur+13}" font-size="9.5" text-anchor="middle" fill="${i===selYear?'var(--ink)':'var(--sub)'}" font-weight="${i===selYear?'700':'400'}">${YEARS[i].slice(2)}</text>`;
+ const totH=yCur+20;
+ box.innerHTML=`<svg class="hl" viewBox="0 0 ${W} ${totH}" style="width:100%;height:auto">${panels.join('')}${xl}</svg>`;
+}
+function renderProd(){
+ barPanel(document.getElementById('chProd'),[
+  {vals:D.cane, color:'var(--teal)', name:'อ้อยเข้าหีบ', unit:'ตัน', dir:'hi', h:110, zero:true, fmtF:fmt0, fmtS:v=>(v/1000).toFixed(0)+'k'},
+  {vals:D.sugar, color:'var(--gold)', name:'น้ำตาลรวม', unit:'ตัน', dir:'hi', h:95, zero:true, fmtF:fmt0, fmtS:v=>(v/1000).toFixed(1)+'k'},
+  {vals:D.ccs, color:'#7c3aed', name:'CCS', unit:'-', dir:'hi', h:75, line:true, fmtF:fmt2}
+ ]);
+}
+function renderLoss(){
+ const box=document.getElementById('chLoss');
+ const W=560,padL=8,padR=8,bw=(W-padL-padR)/N;
+ // recovery line panel
+ const H1=85;
+ const rmn=Math.min(...D.recovery)-0.6, rmx=Math.max(...D.recovery)+0.6;
+ const ry=v=>8+(H1-24)*(1-(v-rmn)/(rmx-rmn));
+ let g1='';
+ let p='M'+D.recovery.map((v,i)=>(padL+bw*i+bw/2).toFixed(1)+','+ry(v).toFixed(1)).join(' L');
+ g1+=`<path d="${p}" fill="none" stroke="var(--teal)" stroke-width="2.2"/>`;
+ D.recovery.forEach((v,i)=>{
+  g1+=`<circle cx="${padL+bw*i+bw/2}" cy="${ry(v)}" r="${i===selYear?4.2:2.8}" fill="var(--teal)" ${i===selYear?'stroke="var(--ink)" stroke-width="1.3"':''}><title>${YEARS[i]} — Recovery: ${fmt2(v)}%</title></circle>`;
+  if(i===argBest(D.recovery,'hi')||i===argWorst(D.recovery,'hi')||i===selYear)
+   g1+=`<text x="${padL+bw*i+bw/2}" y="${ry(v)-8}" font-size="9.5" text-anchor="middle" fill="var(--sub)">${v.toFixed(2)}</text>`;
+ });
+ g1+=`<text x="${padL}" y="14" font-size="10.5" fill="var(--sub)" font-weight="600">Overall Recovery (%)</text>`;
+ // stacked losses
+ const comps=[{k:'loss_bag',c:'#8d6e63',n:'ชานอ้อย'},{k:'loss_cake',c:'#c8b28e',n:'กากหม้อกรอง'},{k:'loss_fm',c:'#e8a13c',n:'โมลาสสุดท้าย'},{k:'loss_und',c:'#d16060',n:'หาสาเหตุไม่ได้'}];
+ const H2=170, top=H1+6;
+ const smx=Math.max(...D.loss_tot)*1.06;
+ let g2='';
+ for(let i=0;i<N;i++){
+  let acc=0;
+  const x=padL+bw*i+bw*0.14, w=bw*0.72;
+  comps.forEach(c=>{
+   const v=D[c.k][i];
+   const hh=(H2-30)*v/smx;
+   const yy=top+(H2-30)*(1-acc/smx)-hh+8;
+   g2+=`<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="1.5" fill="${c.c}" ${i===selYear?'stroke="var(--ink)" stroke-width="1.2"':''} opacity="${i===selYear?1:.85}"><title>${YEARS[i]} — Loss ${c.n}: ${fmt2(v)}% pol</title></rect>`;
+   acc+=v;
+  });
+  g2+=`<text x="${padL+bw*i+bw/2}" y="${(top+(H2-30)*(1-acc/smx)+2).toFixed(1)}" font-size="9.5" text-anchor="middle" fill="${i===selYear?'var(--ink)':'var(--sub)'}" font-weight="${i===selYear?'700':'400'}">${D.loss_tot[i].toFixed(1)}</text>`;
+ }
+ g2+=`<text x="${padL}" y="${top+12}" font-size="10.5" fill="var(--sub)" font-weight="600">Loss รวม (% pol ในอ้อย) — ตัวเลขบนแท่ง = Loss รวม</text>`;
+ let xl='';
+ for(let i=0;i<N;i++) xl+=`<text x="${padL+bw*i+bw/2}" y="${top+H2+8}" font-size="9.5" text-anchor="middle" fill="${i===selYear?'var(--ink)':'var(--sub)'}" font-weight="${i===selYear?'700':'400'}">${YEARS[i].slice(2)}</text>`;
+ box.innerHTML=`<svg class="hl" viewBox="0 0 ${W} ${top+H2+16}" style="width:100%;height:auto">${g1}${g2}${xl}</svg>`;
+}
+
+/* ===== process cards ===== */
+const PROCS = [
+ {name:'หีบสกัด (Milling)', ico:'⚙️', ms:[
+   {k:'extraction',n:'Extraction % pol',u:'%',dir:'hi',t:97,tl:'>97'},
+   {k:'pol_bag',n:'Pol % ชานอ้อย',u:'%',dir:'lo',t:1.61,tl:'<1.61'},
+   {k:'moist_bag',n:'ความชื้นชานอ้อย',u:'%',dir:'lo',t:50,tl:'<50'},
+   {k:'pi',n:'Preparation Index',u:'',dir:'hi',t:92,tl:'>92'},
+   {k:'mill1',n:'ลูกหีบแรก Ext.%pol',u:'%',dir:'hi',t:80,tl:'>80'}]},
+ {name:'ทำใส (Clarification)', ico:'🧪', ms:[
+   {k:'mj_purity',n:'Purity น้ำอ้อยรวม',u:'',dir:'hi',t:null,tl:'—'},
+   {k:'turb',n:'Turbidity น้ำใส',u:'',dir:'lo',t:10,tl:'<10'},
+   {k:'pdrop',n:'Purity drop น้ำอ้อย',u:'',dir:'lo',t:1.0,tl:'<1.0'},
+   {k:'cake_pol',n:'Pol % กากหม้อกรอง',u:'%',dir:'lo',t:1.26,tl:'<1.26'}]},
+ {name:'ต้ม–เคี่ยว–ปั่น (Boiling House)', ico:'🍯', ms:[
+   {k:'bhr',n:'BHR',u:'%',dir:'hi',t:86.04,tl:'86.04'},
+   {k:'sjm',n:'SJM',u:'',dir:'hi',t:null,tl:'—'},
+   {k:'fm_purity',n:'Purity โมลาสสุดท้าย',u:'',dir:'lo',t:33.10,tl:'<33.10'},
+   {k:'loss_fm',n:'Loss ในโมลาส',u:'% pol',dir:'lo',t:7.72,tl:'7.72'}]},
+ {name:'คุณภาพน้ำตาล VHP', ico:'🎯', ms:[
+   {k:'vhp_pol',n:'% Pol',u:'%',dir:'hi',t:99.2,tl:'>99.2'},
+   {k:'vhp_moist',n:'% ความชื้น',u:'%',dir:'lo',t:0.18,tl:'<0.18'},
+   {k:'vhp_col',n:'สี (ICUMSA)',u:'IU',dir:'lo',t:1500,tl:'<1,500'}]},
+ {name:'พลังงานและไอน้ำ', ico:'⚡', ms:[
+   {k:'steam',n:'ไอน้ำ/ตันอ้อย',u:'kg',dir:'lo',t:450,tl:'<450'},
+   {k:'kwh_tc',n:'ไฟฟ้าที่ใช้/ตันอ้อย',u:'kWh',dir:'lo',t:null,tl:'—'},
+   {k:'bag_sur',n:'ชานอ้อยเหลือ % อ้อย',u:'%',dir:'hi',t:1.37,tl:'1.37'}]},
+ {name:'เวลาเดินเครื่องและกำลังหีบ', ico:'⏱️', ms:[
+   {k:'tch',n:'อ้อยเข้าหีบ/ชม. (TCH)',u:'ตัน',dir:'hi',t:297,tl:'297'},
+   {k:'time_eff',n:'Time Efficiency',u:'%',dir:'hi',t:93.97,tl:'93.97'},
+   {k:'mech_eff',n:'Mechanical Eff.',u:'%',dir:'hi',t:98.67,tl:'98.67'},
+   {k:'hrs_nocane',n:'ชม.หยุดรออ้อย',u:'ชม.',dir:'lo',t:null,tl:'—'}]}
+];
+function statusDot(v,t,dir){
+ if(t===null) return '<span class="dot n" title="ไม่มีเกณฑ์ในรายงาน"></span>';
+ const pass = dir==='hi' ? v>=t : v<=t;
+ if(pass) return '<span class="dot g" title="ผ่านเกณฑ์"></span>';
+ const near = dir==='hi' ? v>=t*0.985 : v<=t*1.015;
+ return near ? '<span class="dot y" title="ใกล้เกณฑ์"></span>' : '<span class="dot r" title="ไม่ผ่านเกณฑ์"></span>';
+}
+document.getElementById('procRow').innerHTML = PROCS.map(p=>{
+ const rows=p.ms.map(m=>{
+  const v=D[m.k], cur=v[LAST], bi=argBest(v,m.dir);
+  const f = (m.k==='vhp_col')?fmt0:(m.k==='tch'||m.k==='hrs_nocane'||m.k==='steam')?(x=>x.toFixed(m.k==='steam'?0:1)):fmt2;
+  return `<tr>
+   <td class="nm">${statusDot(cur,m.t,m.dir)}${m.n}</td>
+   <td>${spark(v,m.dir,110,26)}</td>
+   <td class="vv">${f(cur)} <span class="un">${m.u}</span></td>
+   <td class="tg">เกณฑ์ ${m.tl}<br>ดีสุด ${f(v[bi])} (${YEARS[bi].slice(2)})</td>
+  </tr>`;
+ }).join('');
+ return `<div class="card proc"><h3><span class="ico">${p.ico}</span>${p.name} <span class="muted" style="font-weight:400;margin-left:auto">ค่าปี 25/26</span></h3><table class="mt">${rows}</table></div>`;
+}).join('');
+
+/* ===== heatmap ===== */
+const HM = [
+ {k:'cane',n:'อ้อยเข้าหีบ (พันตัน)',dir:'hi',f:v=>(v/1000).toFixed(0)},
+ {k:'ccs',n:'CCS',dir:'hi',f:v=>v.toFixed(2)},
+ {k:'sugar',n:'น้ำตาลรวม (พันตัน)',dir:'hi',f:v=>(v/1000).toFixed(1)},
+ {k:'yield_pct',n:'น้ำตาล % อ้อย',dir:'hi',f:v=>v.toFixed(2)},
+ {k:'recovery',n:'Recovery %',dir:'hi',f:v=>v.toFixed(2)},
+ {k:'loss_tot',n:'Loss รวม % pol',dir:'lo',f:v=>v.toFixed(2)},
+ {k:'loss_fm',n:'Loss โมลาส',dir:'lo',f:v=>v.toFixed(2)},
+ {k:'loss_und',n:'Loss หาสาเหตุไม่ได้',dir:'lo',f:v=>v.toFixed(2)},
+ {k:'extraction',n:'Extraction %',dir:'hi',f:v=>v.toFixed(2)},
+ {k:'steam',n:'ไอน้ำ kg/ตันอ้อย',dir:'lo',f:v=>v.toFixed(0)},
+ {k:'time_eff',n:'Time Eff. %',dir:'hi',f:v=>v.toFixed(1)},
+ {k:'vhp_col',n:'สี VHP (IU)',dir:'lo',f:v=>v.toFixed(0)}
+];
+function hmColor(v,vals,dir){
+ const mn=Math.min(...vals),mx=Math.max(...vals);
+ let t=mx===mn?0.5:(v-mn)/(mx-mn); if(dir==='lo') t=1-t;
+ // t=1 good(green) t=0 bad(red) — pastel scale
+ const h=t*120; return `hsl(${h.toFixed(0)},52%,${(90-t*8).toFixed(0)}%)`;
+}
+(function(){
+ let html='<table class="hm"><tr><th class="rowh">ตัวชี้วัด</th>'+YEARS.map(y=>`<th>${y.slice(2)}</th>`).join('')+'</tr>';
+ HM.forEach(m=>{
+  const vals=D[m.k], bi=argBest(vals,m.dir), wi=argWorst(vals,m.dir);
+  html+=`<tr><td class="rowh">${m.n}</td>`+vals.map((v,i)=>{
+   const mark=i===bi?' ★':(i===wi?' ▼':'');
+   return `<td style="background:${hmColor(v,vals,m.dir)}" title="${YEARS[i]}: ${v.toLocaleString()}">${m.f(v)}${mark}</td>`;
+  }).join('')+'</tr>';
+ });
+ html+='</table>';
+ document.getElementById('hmBox').innerHTML=html;
+})();
+
+/* ===== insights ===== */
+document.getElementById('insList').innerHTML = [
+ {c:'warn', t:'<b>ปี 2025/26 หีบอ้อยมากที่สุดเป็นประวัติการณ์ (633,988 ตัน, +25.6%) และได้น้ำตาลรวมสูงสุด (76,557 ตัน) แต่ประสิทธิภาพกลับต่ำสุดในรอบ 12 ปี</b> — น้ำตาลต่ออ้อยเหลือ 12.08% (ต่ำสุด) และ Recovery 78.24% (ต่ำสุดร่วมกับปี 2014/15) ทั้งที่ CCS อ้อย 13.85 อยู่ระดับกลาง — ปริมาณที่ได้มาจาก "อ้อยมาก" ไม่ใช่ "สกัดเก่ง"'},
+ {c:'warn', t:'<b>ตัวฉุดหลักอยู่ที่หม้อเคี่ยว/โมลาสและ Loss ที่หาสาเหตุไม่ได้</b> — ปี 25/26 Loss โมลาส 10.24 (เกินเป้า 7.72 มาก) และ Undetermined loss 8.02 สูงสุดในรอบ 12 ปี ขณะที่ Loss ชานอ้อย (3.03) และกากหม้อกรอง (0.47) ยังปกติ · BHR 79.52 ต่ำสุดในรอบ 12 ปี'},
+ {c:'', t:'<b>ปี 2021/22 คือ benchmark ภายในที่พิสูจน์แล้วว่าทำได้จริง</b> — Recovery 84.16 · Loss รวม 15.84 · Loss โมลาส 6.76 · BHR 86.75 ถ้าปี 25/26 ทำ Recovery เท่าปี 21/22 จะได้น้ำตาลเพิ่ม ≈ 5,800 ตัน'},
+ {c:'warn', t:'<b>กำลังหีบโตเร็วกว่าระบบหลังบ้าน</b> — TCH เพิ่มจาก 171 → 275 ตัน/ชม. (+61% ใน 12 ปี) แต่ปี 25/26 Time Efficiency ลดเหลือ 83.87% (ต่ำสุดรอบ 12 ปี) ไอน้ำ 526 kg/ตันอ้อย (เกินเกณฑ์ 450) และ Purity drop น้ำอ้อย 1.02 แตะขอบเกณฑ์ — สัญญาณคอขวดที่โรงต้ม–เคี่ยวและการจัดคิวอ้อย'},
+ {c:'warn', t:'<b>คุณภาพ VHP ด้านความชื้นผิดปกติปี 25/26</b> — ความชื้น 0.26% เกินเกณฑ์ <0.18 และสูงสุดในรอบ 12 ปี (ปกติ 0.10–0.17) เสี่ยงต่อ safety factor/จับก้อนระหว่างเก็บ ขณะที่ % Pol (99.19) และสี (936 IU) ยังอยู่ในเกณฑ์'},
+ {c:'good', t:'<b>สิ่งที่ทำได้ดีต่อเนื่อง</b> — อ้อยไฟไหม้ลดจาก 23.6% (14/15) เหลือ ~5% · Extraction ยืน ~97% ต่อเนื่อง 10 ปี (ดีสุด 97.28 ปี 22/23) · สี VHP ต่ำกว่าเกณฑ์ 1,500 IU ทุกปี · Pol ชานอ้อยลดจาก 1.98 → ระดับ 1.5–1.7'}
+].map(x=>`<li><span class="no ${x.c}">${x.c==='good'?'✓':'!'}</span><div>${x.t}</div></li>`).join('');
+
+/* ===== recommendations ===== */
+document.getElementById('recBox').innerHTML = [
+ {t:'สอบสวน Undetermined Loss 8.02% ให้กลับสู่ระดับปี 23/24 (3.97)', d:'ทำ pol balance audit รายกะ ตรวจมาตรวัด/ตาชั่ง juice scale, การสุ่มตัวอย่าง, การรั่วไหลจุด transfer — ค่าที่สูง "หาสาเหตุไม่ได้" มักคือการวัดที่คลาดเคลื่อน+การรั่วจริงปนกัน', who:'ผู้จัดการฝ่ายผลิต + หัวหน้าแล็บ', g:'≈ 3,900 ตัน'},
+ {t:'ลด Loss ในโมลาสสุดท้าย: คุม Purity โมลาสให้ ≤34 (ดีสุดที่เคยทำ 34.12)', d:'ทบทวน C-massecuite exhaustion, เวลาบ่มเย็น (cooling crystallizer), คุณภาพ seed และ steady feed — ปี 25/26 Purity โมลาส 36.63 เกินเป้า <33.1 อยู่ 3.5 จุด', who:'หัวหน้าหม้อเคี่ยว (Boiling House)', g:'≈ 2,400 ตัน'},
+ {t:'ลดไอน้ำจาก 526 → เป้า <450 kg/ตันอ้อย', d:'ทำได้จริงมาแล้ว (442 ปี 18/19, 459 ปี 24/25) — ตรวจ vapor bleeding หม้อต้ม, ฉนวน, การจัดการ imbibition และการหยุด–เดินบ่อย ซึ่งปี 25/26 เดินเครื่องสะดุดมาก (Time Eff. 83.87%)', who:'วิศวกรไอน้ำ/หม้อต้ม', g:'ลดต้นทุนเชื้อเพลิง + เพิ่มชานอ้อยขาย/ไฟฟ้า'},
+ {t:'แก้ความชื้น VHP 0.26 → <0.18 ก่อนเปิดหีบฤดูหน้า', d:'ตรวจ dryer/cooler ประสิทธิภาพลม-อุณหภูมิ และ MA/CV เม็ดน้ำตาล (เม็ดละเอียดอุ้มความชื้น) — ลดความเสี่ยงจับก้อนระหว่างเก็บในโกดัง', who:'หัวหน้าปั่น–อบ–บรรจุ', g:'คุณภาพ/ลดเคลม'},
+ {t:'รักษาความสดอ้อยเมื่อกำลังหีบสูงขึ้น', d:'Purity drop น้ำอ้อย 1.02 สูงสุดร่วมรอบ 12 ปี — คุมคิวรถ อ้อยค้างลาน และประสานแผนตัด-ขนให้สมดุลกับ TCH 275 ตัน/ชม.', who:'ฝ่ายไร่/จัดหาอ้อย + ลานอ้อย', g:'หนุน CCS และลด loss ปลายทาง'}
+].map((r,i)=>`<div class="rec"><b>${i+1}. ${r.t} <span class="gain">${r.g}</span></b>${r.d}<div class="who">ผู้รับผิดชอบ: ${r.who}</div></div>`).join('');
+
+renderProd();renderLoss();
+
+/* ===== ค้นหาพารามิเตอร์รายตัว ===== */
+const qEl=document.getElementById('q'), sugEl=document.getElementById('sug'), detEl=document.getElementById('detail');
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+function searchCat(q){
+ const nq=norm(q); if(!nq) return [];
+ return CAT.filter(c=>norm(c.th).includes(nq)||norm(c.en).includes(nq)||norm(c.k).includes(nq)||norm(c.g).includes(nq)).slice(0,14);
+}
+function fmtBy(v,dec){ return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+function showSug(list){
+ if(!list.length){sugEl.classList.remove('open');sugEl.innerHTML='';return;}
+ sugEl.innerHTML=list.map((c,i)=>`<div class="si${i===0?' act':''}" data-k="${c.k}"><span>${c.th} <span class="grp">(${c.en})</span></span><span class="grp">${c.g}</span></div>`).join('');
+ sugEl.classList.add('open');
+ sugEl.querySelectorAll('.si').forEach(el=>el.addEventListener('mousedown',ev=>{ev.preventDefault();openDetail(el.dataset.k);}));
+}
+function openDetail(k){
+ const c=CAT.find(x=>x.k===k); if(!c) return;
+ const v=D[k], cur=v[LAST], mean=avg(v);
+ const two=c.dir==='two';
+ const bi=two?null:argBest(v,c.dir), wi=two?null:argWorst(v,c.dir);
+ const f=x=>fmtBy(x,c.dec);
+ // bar chart
+ const W=900,H=200,padL=10,bw=(W-2*padL)/N;
+ const mn=Math.min(0,Math.min(...v)), mx=Math.max(...v)*1.06||1;
+ const y0=x=>18+(H-52)*(1-(x-mn)/(mx-mn));
+ let bars='';
+ v.forEach((val,i)=>{
+  const x=padL+bw*i+bw*0.16, w=bw*0.68, yy=y0(val), base=y0(Math.max(0,mn));
+  let col='var(--teal)';
+  if(!two){ if(i===bi) col='var(--good)'; else if(i===wi) col='var(--bad)'; }
+  bars+=`<rect x="${x.toFixed(1)}" y="${Math.min(yy,base).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1.5,Math.abs(base-yy)).toFixed(1)}" rx="4" fill="${col}" opacity="${i===LAST?1:.75}" ${i===LAST?'stroke="var(--ink)" stroke-width="1.4"':''}><title>${YEARS[i]}: ${f(val)} ${c.u}</title></rect>
+  <text x="${(padL+bw*i+bw/2).toFixed(1)}" y="${(Math.min(yy,base)-5).toFixed(1)}" font-size="10.5" text-anchor="middle" fill="var(--sub)">${f(val)}</text>
+  <text x="${(padL+bw*i+bw/2).toFixed(1)}" y="${H-14}" font-size="10.5" text-anchor="middle" fill="${i===LAST?'var(--ink)':'var(--sub)'}" font-weight="${i===LAST?'700':'400'}">${YEARS[i].slice(2)}</text>`;
+ });
+ // mean line
+ const ym=y0(mean);
+ bars+=`<line x1="${padL}" y1="${ym.toFixed(1)}" x2="${W-padL}" y2="${ym.toFixed(1)}" stroke="var(--gold)" stroke-width="1.4" stroke-dasharray="5 4"><title>ค่าเฉลี่ย 12 ปี: ${f(mean)}</title></line>
+ <text x="${W-padL}" y="${(ym-5).toFixed(1)}" font-size="10" text-anchor="end" fill="var(--gold)">เฉลี่ย ${f(mean)}</text>`;
+ // stats + table
+ const rows=v.map((val,i)=>{
+  const d=i===0?null:val-v[i-1];
+  let dTxt='—', dCls='flat';
+  if(d!==null){ const good=two?null:(c.dir==='hi'?d>=0:d<=0); dCls=d===0?'flat':(two?'flat':(good?'up':'dn')); dTxt=(d>0?'+':'')+fmtBy(d,c.dec); }
+  const mark=(!two&&i===bi)?' ★':((!two&&i===wi)?' ▼':'');
+  return `<tr><td>${YEARS[i]}${mark}</td><td>${f(val)}</td><td><span class="${dCls}" style="border-radius:5px;padding:0 6px">${dTxt}</span></td></tr>`;
+ }).join('');
+ detEl.innerHTML=`
+  <div class="dhead">
+   <h2>${c.th} <span class="muted" style="font-weight:400">— ${c.en} · หมวด: ${c.g}</span></h2>
+   <button class="dclose" id="dclose">✕ ปิด</button>
+  </div>
+  <div class="dstats">
+   <span class="ds">ปีล่าสุด 25/26: <b style="color:var(--ink)">${f(cur)}</b> ${c.u}</span>
+   <span class="ds">ค่าเฉลี่ย 12 ปี: <b>${f(mean)}</b></span>
+   ${two?'':`<span class="ds">ดีสุด: <b style="color:var(--good)">${f(v[bi])}</b> (${YEARS[bi]})</span>
+   <span class="ds">แย่สุด: <b style="color:var(--bad)">${f(v[wi])}</b> (${YEARS[wi]})</span>`}
+   <span class="ds">เกณฑ์รายงาน: <b>${c.t}</b></span>
+  </div>
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${bars}</svg>
+  <details style="margin-top:6px"><summary class="muted" style="cursor:pointer">ดูตารางค่ารายปี + การเปลี่ยนแปลงจากปีก่อน</summary>
+   <table class="dt"><tr><th>ฤดูหีบ</th><th>ค่า (${c.u||'-'})</th><th>Δ vs ปีก่อน</th></tr>${rows}</table>
+  </details>
+  ${two?'<div class="muted" style="margin-top:6px">หมายเหตุ: ตัวชี้วัดนี้ไม่มีทิศทาง "ยิ่งสูง/ต่ำยิ่งดี" ชัดเจน จึงไม่ระบุปีดีสุด–แย่สุด</div>':''}`;
+ detEl.classList.add('open');
+ document.getElementById('dclose').addEventListener('click',()=>{detEl.classList.remove('open');detEl.innerHTML='';});
+ sugEl.classList.remove('open');
+ qEl.value=c.th;
+ detEl.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+qEl.addEventListener('input',()=>showSug(searchCat(qEl.value)));
+qEl.addEventListener('focus',()=>{ if(qEl.value) showSug(searchCat(qEl.value)); });
+qEl.addEventListener('blur',()=>setTimeout(()=>sugEl.classList.remove('open'),150));
+qEl.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){ const first=sugEl.querySelector('.si'); if(first) openDetail(first.dataset.k); }
+ if(e.key==='Escape'){ sugEl.classList.remove('open'); }
+});
+</script>
+</body>
+</html>

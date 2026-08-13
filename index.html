@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mitr Lao — เปรียบเทียบการผลิตน้ำตาล 12 ฤดูหีบ (2014/15–2025/26)</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏭%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='58' width='16' height='34' rx='5' fill='%231d4ed8'/%3E%3Crect x='30' y='40' width='16' height='52' rx='5' fill='%233b82f6'/%3E%3Crect x='54' y='24' width='16' height='68' rx='5' fill='%2360a5fa'/%3E%3Crect x='78' y='8' width='16' height='84' rx='5' fill='%2393c5fd'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f7f5f0; --card:#ffffff; --ink:#29323c; --sub:#68727e; --line:#e7e3da;
@@ -133,7 +133,18 @@ table.hm th.rowh,table.hm td.rowh{position:sticky;left:0;background:var(--card);
 </head>
 <body>
 <div class="topbar"><div class="tb">
-  <span class="logo">🏭 Mitr Lao · 12-Year Dashboard</span>
+  <span class="logo" style="display:flex;align-items:center;gap:9px">
+    <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+      <rect x="6" y="58" width="16" height="34" rx="5" fill="#1d4ed8"/>
+      <rect x="30" y="40" width="16" height="52" rx="5" fill="#3b82f6"/>
+      <rect x="54" y="24" width="16" height="68" rx="5" fill="#60a5fa"/>
+      <rect x="78" y="8" width="16" height="84" rx="5" fill="#93c5fd"/>
+    </svg>
+    <span style="line-height:1.05"><span style="font-size:16px;font-weight:800;color:#1d4ed8">iDash</span><br>
+    <span style="font-size:9.5px;font-weight:600;color:var(--sub);letter-spacing:.02em">AI Dashboard Intelligence Platform</span></span>
+    <span style="width:1px;height:26px;background:var(--line);margin:0 4px"></span>
+    <span style="font-size:13px;font-weight:700;color:var(--teal)">Mitr Lao · 12-Year Dashboard</span>
+  </span>
   <nav>
     <a href="#kpiRow">ภาพรวม</a>
     <a href="#sec-trends">แนวโน้ม 12 ปี</a>
@@ -148,7 +159,12 @@ table.hm th.rowh,table.hm td.rowh{position:sticky;left:0;background:var(--card);
     <h1>เปรียบเทียบการผลิตน้ำตาล 12 ฤดูหีบ <span class="badge" style="background:rgba(255,255,255,.18)">2014/15 – 2025/26</span></h1>
     <div class="sub">MITR LAO SUGAR CO.,LTD. — สรุปค่าสะสมทั้งฤดู (TO-DATE) จาก Daily Processing Status Report ฉบับสุดท้ายของแต่ละฤดูหีบ</div>
     <div class="story">📌 เรื่องที่ต้องรู้ปีนี้: ฤดู 2025/26 หีบอ้อย <b>633,988 ตัน — มากที่สุดเป็นประวัติการณ์</b> และได้น้ำตาลรวมสูงสุด แต่ <b>Recovery 78.24% ต่ำสุดในรอบ 12 ปี</b> — ตัวฉุดหลักคือ Loss ในโมลาสและ Loss ที่หาสาเหตุไม่ได้ ดูรายละเอียดที่หมวด "ข้อเสนอ"</div>
-    <div class="stamp2">ข้อมูล ณ รายงานปิดฤดูของแต่ละปี (ล่าสุด 4 เม.ย. 2026) · จัดทำ 13 ส.ค. 2026</div>
+    <div class="stamp2" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">ข้อมูล ณ รายงานปิดฤดูของแต่ละปี (ล่าสุด 4 เม.ย. 2026) · จัดทำ 13 ส.ค. 2026 · powered by
+      <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 10px">
+        <svg width="13" height="13" viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="58" width="16" height="34" rx="5" fill="#bfdbfe"/><rect x="30" y="40" width="16" height="52" rx="5" fill="#dbeafe"/><rect x="54" y="24" width="16" height="68" rx="5" fill="#eff6ff"/><rect x="78" y="8" width="16" height="84" rx="5" fill="#ffffff"/></svg>
+        <b style="color:#fff;font-size:11.5px">iDash</b>
+      </span>
+    </div>
   </div>
 
   <div class="search">
@@ -210,6 +226,10 @@ table.hm th.rowh,table.hm td.rowh{position:sticky;left:0;background:var(--card);
     • เกณฑ์ (target) ทุกตัวมาจากคอลัมน์ TARGET ในรายงานโรงงานฤดู 2025/26 — ไม่ได้ตั้งขึ้นเอง<br>
     • ตรวจทานความถูกต้องแล้ว: Recovery + Loss รวม = 100 ทุกปี · Loss กากหม้อกรอง = กากหม้อกรอง%อ้อย × Pol%กาก ÷ Pol%อ้อย ตรงทุกปี · น้ำตาลรวม ÷ อ้อย = %น้ำตาลต่ออ้อย ตรงทุกปี<br>
     • "น้ำตาลรวม" รวมทุกชนิด (VHP + DCR/Organic + อื่น ๆ) — สัดส่วน VHP ต่างกันมากในบางปี (เช่น 2021/22 ผลิต DCR เป็นหลัก) การเทียบข้ามปีจึงใช้น้ำตาลรวมเป็นหลัก
+    <div style="display:flex;align-items:center;gap:7px;margin-top:12px">
+      <svg width="18" height="18" viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="58" width="16" height="34" rx="5" fill="#1d4ed8"/><rect x="30" y="40" width="16" height="52" rx="5" fill="#3b82f6"/><rect x="54" y="24" width="16" height="68" rx="5" fill="#60a5fa"/><rect x="78" y="8" width="16" height="84" rx="5" fill="#93c5fd"/></svg>
+      <span><b style="color:#1d4ed8">iDash</b> — AI Dashboard Intelligence Platform</span>
+    </div>
   </footer>
 </div>
 
